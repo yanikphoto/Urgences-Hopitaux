@@ -41,9 +41,17 @@ export const viewport: Viewport = {
 const themeInitScript = `
 (function() {
   try {
-    var pref = localStorage.getItem('qc_er_theme') || 'system';
-    var isDark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    if (isDark) document.documentElement.classList.add('dark');
+    var pref = null;
+    try { pref = localStorage.getItem('qc_er_theme'); } catch (e) {}
+    var deviceDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    // Saved choice wins; legacy 'system'/'auto' or no choice follows the device.
+    var isDark = pref === 'dark' ? true : pref === 'light' ? false : deviceDark;
+    document.documentElement.classList.toggle('dark', isDark);
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) {
+      metas[i].removeAttribute('media');
+      metas[i].setAttribute('content', isDark ? '#0F2A32' : '#FBF9F6');
+    }
   } catch (e) {}
 })();
 `;

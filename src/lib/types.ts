@@ -1,5 +1,5 @@
 export type Language = "fr" | "en";
-export type ThemePreference = "system" | "light" | "dark";
+export type ThemePreference = "light" | "dark";
 export type SortMode = "nearest" | "waitTime";
 export type RadiusFilter = "25" | "50" | "100" | "over100" | null;
 export type WaitCategory = "green" | "yellow" | "red" | "gray";

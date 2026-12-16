@@ -5,7 +5,6 @@ import { getRedirectResult, onAuthStateChanged, type User } from "firebase/auth"
 import {
   Crosshair,
   Globe,
-  Monitor,
   Moon,
   PhoneCall,
   RefreshCw,
@@ -44,7 +43,10 @@ const RADIUS_OPTIONS: Array<{ value: Exclude<RadiusFilter, null>; labelKey: "rad
 
 export function ErDashboard() {
   const [lang, setLang] = useState<Language>("fr");
-  const [theme, setTheme] = useState<ThemePreference>("system");
+  const [theme, setTheme] = useState<ThemePreference>("light");
+  // false until the user has picked a mode (or a legacy "system" value was migrated)
+  const [themeChosen, setThemeChosen] = useState<boolean>(false);
+  const [themeReady, setThemeReady] = useState<boolean>(false);
   const [data, setData] = useState<ErStatusResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [refreshing, setRefreshing] = useState<boolean>(false);
@@ -98,13 +100,24 @@ export function ErDashboard() {
         setLang(savedLang);
       }
       const savedTheme = localStorage.getItem("qc_er_theme");
-      if (
-        savedTheme === "system" ||
-        savedTheme === "light" ||
-        savedTheme === "dark"
-      ) {
+      const deviceTheme: ThemePreference = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+      if (savedTheme === "light" || savedTheme === "dark") {
         setTheme(savedTheme);
+        setThemeChosen(true);
+      } else {
+        // No saved choice, or a legacy "system"/"auto" value: follow the device.
+        setTheme(deviceTheme);
+        if (savedTheme) {
+          // Migrate legacy values to the device mode so nobody gets stuck.
+          setThemeChosen(true);
+          try {
+            localStorage.setItem("qc_er_theme", deviceTheme);
+          } catch {}
+        }
       }
+      setThemeReady(true);
       const savedFavs = localStorage.getItem("qc_er_favorites");
       if (savedFavs) {
         const parsed = JSON.parse(savedFavs);
@@ -175,12 +188,16 @@ export function ErDashboard() {
           if (cloud.lang === "fr" || cloud.lang === "en") {
             setLang(cloud.lang);
           }
-          if (
-            cloud.theme === "system" ||
-            cloud.theme === "light" ||
-            cloud.theme === "dark"
-          ) {
-            setTheme(cloud.theme);
+          const cloudTheme = cloud.theme as string | undefined;
+          if (cloudTheme === "light" || cloudTheme === "dark") {
+            setTheme(cloudTheme);
+            setThemeChosen(true);
+          } else if (cloudTheme) {
+            // Legacy cloud value ("system"): use the device mode.
+            setTheme(
+              window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+            );
+            setThemeChosen(true);
           }
           if (cloud.sortMode === "nearest" || cloud.sortMode === "waitTime") {
             setSortMode(cloud.sortMode);
@@ -275,27 +292,39 @@ export function ErDashboard() {
     }
   }, [lang]);
 
-  // Apply theme & listen to system preference when set to "system"
+  // Apply theme. Until the user picks a mode, keep following the device setting.
   useEffect(() => {
+    if (!themeReady) return;
     const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const applyTheme = () => {
-      const isDark =
-        theme === "dark" || (theme === "system" && media.matches);
+    const applyTheme = (isDark: boolean) => {
       document.documentElement.classList.toggle("dark", isDark);
+      document
+        .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
+        .forEach((meta) => {
+          meta.removeAttribute("media");
+          meta.setAttribute("content", isDark ? "#0F2A32" : "#FBF9F6");
+        });
     };
 
-    applyTheme();
-    try {
-      localStorage.setItem("qc_er_theme", theme);
-    } catch {
-      // Ignore storage errors
+    if (themeChosen) {
+      applyTheme(theme === "dark");
+      try {
+        localStorage.setItem("qc_er_theme", theme);
+      } catch {
+        // Ignore storage errors
+      }
+      return;
     }
 
-    if (theme === "system") {
-      media.addEventListener("change", applyTheme);
-      return () => media.removeEventListener("change", applyTheme);
-    }
-  }, [theme]);
+    const followDevice = () => {
+      const deviceTheme: ThemePreference = media.matches ? "dark" : "light";
+      setTheme(deviceTheme);
+      applyTheme(media.matches);
+    };
+    followDevice();
+    media.addEventListener("change", followDevice);
+    return () => media.removeEventListener("change", followDevice);
+  }, [theme, themeChosen, themeReady]);
 
   const fetchLiveStatus = useCallback(async (isRefresh = false) => {
     if (isRefresh) {
@@ -430,10 +459,11 @@ export function ErDashboard() {
     }
   };
 
-  const cycleTheme = () => {
-    setTheme((prev) =>
-      prev === "system" ? "light" : prev === "light" ? "dark" : "system"
-    );
+  const toggleTheme = () => {
+    // Read the mode actually on screen, so the first tap always flips what the user sees.
+    const isDark = document.documentElement.classList.contains("dark");
+    setTheme(isDark ? "light" : "dark");
+    setThemeChosen(true);
   };
 
   // Compute distances, apply search & radius filter, and sort
@@ -523,12 +553,8 @@ export function ErDashboard() {
     }
   }, [data?.updatedAt, lang]);
 
-  const themeLabel =
-    theme === "system"
-      ? t.themeSystem
-      : theme === "light"
-      ? t.themeLight
-      : t.themeDark;
+  const themeActionLabel = theme === "dark" ? t.themeSwitchToLight : t.themeSwitchToDark;
+  const themeLabel = theme === "dark" ? t.themeDark : t.themeLight;
 
   return (
     <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">
@@ -559,17 +585,17 @@ export function ErDashboard() {
               <span>{lang === "fr" ? "EN" : "FR"}</span>
             </button>
 
-            {/* Theme Switcher (Auto / Light / Dark) */}
+            {/* Theme toggle (day / night). Icon shows the current mode. */}
             <button
               type="button"
-              onClick={cycleTheme}
-              aria-label={`${t.themeLabel}: ${themeLabel}`}
-              title={`${t.themeLabel}: ${themeLabel}`}
+              onClick={toggleTheme}
+              aria-label={themeActionLabel}
+              title={themeActionLabel}
               className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-xs font-semibold text-[var(--text-strong)] hover:bg-[var(--bg-surface-alt)] transition-colors"
             >
-              {theme === "system" && <Monitor className="h-3.5 w-3.5 text-[#19A89D] dark:text-[#6BAFB6]" />}
-              {theme === "light" && <Sun className="h-3.5 w-3.5 text-amber-500" />}
-              {theme === "dark" && <Moon className="h-3.5 w-3.5 text-[#6BAFB6]" />}
+              {/* Driven by the .dark class (set before paint) to avoid any icon flash on load */}
+              <Sun className="h-3.5 w-3.5 text-amber-500 dark:hidden" />
+              <Moon className="hidden h-3.5 w-3.5 text-[#6BAFB6] dark:block" />
               <span className="hidden sm:inline">{themeLabel}</span>
             </button>
 
@@ -702,7 +728,7 @@ export function ErDashboard() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t.searchPlaceholder}
-              className="h-10 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] pl-9 pr-9 text-sm text-[var(--text-strong)] placeholder:text-[var(--text-muted)] focus:border-[#0F6E9B] dark:focus:border-[#6BAFB6] focus:outline-none"
+              className="h-10 w-full rounded-xl border border-[var(--border-subtle)] bg-[#F5E6D3] dark:bg-[var(--bg-page)] pl-9 pr-9 text-sm text-[var(--text-strong)] placeholder:text-[#556273] dark:placeholder:text-[var(--text-muted)] focus:border-[#0F6E9B] dark:focus:border-[#6BAFB6] focus:outline-none"
             />
             {searchQuery && (
               <button
