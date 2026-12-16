@@ -113,50 +113,50 @@ export function PwaInstall({ lang }: { lang: Language }) {
       role="dialog"
       aria-live="polite"
       aria-label={title}
-      className="fixed inset-x-3 z-50 mx-auto max-w-md rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-2xl"
+      className="fixed inset-x-3 z-50 mx-auto max-w-md rounded-3xl border-2 border-[#FFD60A] bg-[#0B1220] p-5 text-white shadow-[0_18px_50px_rgba(0,0,0,0.55)] ring-1 ring-black/30 dark:border-[#0B1220] dark:bg-[#FFD60A] dark:text-[#0B1220] dark:shadow-[0_18px_50px_rgba(0,0,0,0.7)] dark:ring-white/40"
       style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)" }}
     >
-      <div className="flex items-start gap-3">
+      <div className="flex items-start gap-3.5">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/icons/icon-192.png" alt="" className="h-12 w-12 shrink-0 rounded-xl" />
+        <img src="/icons/icon-192.png" alt="" className="h-14 w-14 shrink-0 rounded-2xl shadow-md" />
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-[var(--text-strong)]">{title}</p>
+          <p className="text-xl font-extrabold leading-tight text-white dark:text-[#0B1220]">{title}</p>
           {mode === "ios" ? (
-            <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">
+            <p className="mt-1.5 text-base leading-snug text-slate-200 dark:text-[#1F2937]">
               {t.installIosStep1}{" "}
-              <Share className="inline h-4 w-4 -translate-y-0.5 text-[var(--accent-primary)]" aria-label="Share" />{" "}
+              <Share className="inline h-5 w-5 -translate-y-0.5 text-[#5EEAD4] dark:text-[#0B1220]" aria-label="Share" />{" "}
               {t.installIosStep2}{" "}
-              <SquarePlus className="inline h-4 w-4 -translate-y-0.5 text-[var(--accent-primary)]" aria-hidden="true" />{" "}
-              <strong className="text-[var(--text-primary)]">{t.installIosAction}</strong>.
+              <SquarePlus className="inline h-5 w-5 -translate-y-0.5 text-[#5EEAD4] dark:text-[#0B1220]" aria-hidden="true" />{" "}
+              <strong className="font-extrabold text-white dark:text-[#0B1220]">{t.installIosAction}</strong>.
             </p>
           ) : (
-            <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">{t.installBody}</p>
+            <p className="mt-1.5 text-base leading-snug text-slate-200 dark:text-[#1F2937]">{t.installBody}</p>
           )}
         </div>
         <button
           type="button"
           onClick={dismiss}
           aria-label={t.close}
-          className="-m-1 rounded-full p-1 text-[var(--text-muted)] hover:bg-[var(--bg-surface-alt)]"
+          className="-mr-2 -mt-2 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-white hover:bg-white/15 dark:text-[#0B1220] dark:hover:bg-black/10"
         >
-          <X className="h-4 w-4" />
+          <X className="h-6 w-6" />
         </button>
       </div>
       {mode === "android" && (
-        <div className="mt-3 flex justify-end gap-2">
+        <div className="mt-4 flex gap-3">
           <button
             type="button"
             onClick={dismiss}
-            className="rounded-full px-4 py-2 text-sm font-medium text-[var(--text-muted)] hover:bg-[var(--bg-surface-alt)]"
+            className="min-h-12 flex-1 rounded-full border-2 border-white/70 px-4 text-lg font-bold text-white hover:bg-white/10 dark:border-[#0B1220] dark:text-[#0B1220] dark:hover:bg-black/10"
           >
             {t.installLater}
           </button>
           <button
             type="button"
             onClick={install}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-primary)] px-4 py-2 text-sm font-semibold text-white shadow-sm"
+            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#FFD60A] px-4 text-lg font-extrabold text-[#0B1220] shadow-md hover:bg-[#FFE14D] dark:bg-[#0B1220] dark:text-[#FFD60A] dark:hover:bg-[#1E293B]"
           >
-            <Download className="h-4 w-4" />
+            <Download className="h-5 w-5" />
             {t.installAction}
           </button>
         </div>
