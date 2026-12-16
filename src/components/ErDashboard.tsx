@@ -431,20 +431,6 @@ export function ErDashboard() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [prefsRestored]);
-  // Silently locate if geolocation permission was already granted previously
-  useEffect(() => {
-    if (typeof navigator === "undefined" || !navigator.permissions) return;
-    navigator.permissions
-      .query({ name: "geolocation" })
-      .then((status) => {
-        if (status.state === "granted") {
-          handleLocateMe(false);
-        }
-      })
-      .catch(() => {
-        // Ignore Permissions API unsupported browsers
-      });
-  }, [handleLocateMe]);
 
   const handlePostalSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
