@@ -28,7 +28,6 @@ import { calculateDistanceKm } from "@/lib/geo";
 import { getFirebaseClients } from "@/lib/firebase";
 import { loadUserPreferences, saveUserPreferences } from "@/lib/user-preferences";
 import { AuthModal } from "./AuthModal";
-import { BrandLogo } from "./BrandLogo";
 import { Confirm911Modal } from "./Confirm911Modal";
 import { HospitalCard } from "./HospitalCard";
 import { PwaInstall } from "./PwaInstall";
@@ -592,15 +591,14 @@ export function ErDashboard() {
       <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-2xl items-center justify-between gap-2 px-4 py-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <BrandLogo className="h-8 w-8 shrink-0" />
-            <div className="min-w-0">
-              <h1 className="truncate text-base sm:text-lg font-bold tracking-tight text-[var(--text-strong)]">
-                {t.appName}
-              </h1>
-              <p className="hidden sm:block truncate text-xs text-[var(--text-muted)]">
-                {t.appSubtitle}
-              </p>
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo-cross.png"
+              alt="Urgences Québec"
+              width={36}
+              height={36}
+              className="h-9 w-9 shrink-0"
+            />
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
