@@ -642,7 +642,7 @@ export function ErDashboard() {
 
       <main className="mx-auto max-w-2xl px-4 pt-4 pb-12">
         {/* Controls Card: Location, Search, Sort & Radius */}
-        <section className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-xs space-y-3.5">
+        <section className="rounded-3xl border border-[var(--border-subtle)] bg-[#F5E6D3] dark:bg-[var(--bg-surface)] p-4 shadow-xs space-y-3.5">
           {/* Location Row */}
           <div className="flex flex-col sm:flex-row gap-2">
             <button
@@ -713,7 +713,7 @@ export function ErDashboard() {
                 </div>
               )}
               {locationError && !userLocation && (
-                <p className="text-xs font-medium text-amber-700 dark:text-amber-300">
+                <p className="text-xs font-medium text-amber-800 dark:text-amber-300">
                   {locationError}
                 </p>
               )}
@@ -728,7 +728,7 @@ export function ErDashboard() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t.searchPlaceholder}
-              className="h-10 w-full rounded-xl border border-[var(--border-subtle)] bg-[#F5E6D3] dark:bg-[var(--bg-page)] pl-9 pr-9 text-sm text-[var(--text-strong)] placeholder:text-[#556273] dark:placeholder:text-[var(--text-muted)] focus:border-[#0F6E9B] dark:focus:border-[#6BAFB6] focus:outline-none"
+              className="h-10 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] pl-9 pr-9 text-sm text-[var(--text-strong)] placeholder:text-[var(--text-muted)] focus:border-[#0F6E9B] dark:focus:border-[#6BAFB6] focus:outline-none"
             />
             {searchQuery && (
               <button
@@ -745,10 +745,10 @@ export function ErDashboard() {
           {/* Sort Mode Toggle: Nearest vs Wait Time */}
           <div className="flex flex-col gap-2.5 pt-0.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#556273] dark:text-[var(--text-muted)]">
                 {t.sortByLabel}
               </span>
-              <div className="grid grid-cols-2 rounded-xl bg-[var(--bg-surface-alt)] p-1 border border-[var(--border-subtle)]">
+              <div className="grid grid-cols-2 rounded-xl bg-white dark:bg-[var(--bg-surface-alt)] p-1 border border-[var(--border-subtle)]">
                 <button
                   type="button"
                   onClick={() => handleSelectSort("nearest")}
@@ -778,7 +778,7 @@ export function ErDashboard() {
 
             {/* 4 Distance Radius Filter Options (Default: all 120 shown) */}
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#556273] dark:text-[var(--text-muted)]">
                 {t.radiusLabel}
               </span>
               <div className="flex flex-wrap items-center gap-1.5">
@@ -803,7 +803,7 @@ export function ErDashboard() {
             </div>
 
             {radiusFilter && !userLocation && !locating && (
-              <p className="text-xs text-amber-700 dark:text-amber-300">
+              <p className="text-xs text-amber-800 dark:text-amber-300">
                 {t.radiusNeedsLocation}
               </p>
             )}
