@@ -12,7 +12,6 @@ import {
   Sun,
   User as UserIcon,
   X,
-  AlertCircle,
   Clock,
   MapPin,
 } from "lucide-react";
@@ -930,13 +929,6 @@ export function ErDashboard() {
           </div>
         </section>
 
-        {/* Official Quebec.ca Outage Notice (when present) */}
-        {data?.sourceNotice && (
-          <div className="mt-3 flex items-start gap-2.5 rounded-2xl border border-amber-500/30 bg-[#F5E6D3]/60 dark:bg-[#3A4B52]/70 p-3.5 text-xs leading-relaxed text-[var(--text-primary)]">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-300" />
-            <p>{data.sourceNotice}</p>
-          </div>
-        )}
 
         {/* Non-blocking Refresh Error Banner (when existing data is still shown) */}
         {data && error && (
