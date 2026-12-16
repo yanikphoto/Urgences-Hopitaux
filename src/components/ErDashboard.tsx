@@ -609,11 +609,20 @@ export function ErDashboard() {
             <button
               type="button"
               onClick={() => setLang((l) => (l === "fr" ? "en" : "fr"))}
-              aria-label="Switch language"
+              aria-label={
+                lang === "fr"
+                  ? "Langue : Français — changer en anglais"
+                  : "Language: English — switch to French"
+              }
+              title={
+                lang === "fr"
+                  ? "Langue : Français — changer en anglais"
+                  : "Language: English — switch to French"
+              }
               className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-xs font-semibold text-[var(--text-strong)] hover:bg-[var(--bg-surface-alt)] transition-colors"
             >
               <Globe className="h-3.5 w-3.5 text-[#0F6E9B] dark:text-[#6BAFB6]" />
-              <span>{lang === "fr" ? "EN" : "FR"}</span>
+              <span>{lang === "fr" ? "FR" : "EN"}</span>
             </button>
 
             {/* Theme toggle (day / night). Icon shows the current mode. */}
