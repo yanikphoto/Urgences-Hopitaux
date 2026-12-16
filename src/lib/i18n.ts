@@ -17,6 +17,10 @@ export const translations = {
     locationActiveGps: "Position GPS active",
     locationCustom: "Position",
     locationError: "Position indisponible. Entrez un code postal ou une ville.",
+    locationOffHint:
+      "Localisation désactivée. Entrez un code postal ou une ville, ou cherchez un hôpital.",
+    useGps: "Utiliser ma position GPS",
+    clearLocation: "Retirer la position",
     usePostalPlaceholder: "Code postal ou ville (J4Z 0P4)",
     setLocation: "Définir",
     settingLocation: "...",
@@ -117,6 +121,10 @@ export const translations = {
     locationActiveGps: "GPS location active",
     locationCustom: "Location",
     locationError: "Location unavailable. Enter a postal code or city.",
+    locationOffHint:
+      "Location is off. Enter a postal code or city, or search for a hospital.",
+    useGps: "Use my GPS location",
+    clearLocation: "Remove location",
     usePostalPlaceholder: "Postal code or city (J4Z 0P4)",
     setLocation: "Set",
     settingLocation: "...",

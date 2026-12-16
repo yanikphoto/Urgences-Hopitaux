@@ -41,6 +41,8 @@ const RADIUS_OPTIONS: Array<{ value: Exclude<RadiusFilter, null>; labelKey: "rad
   { value: "over100", labelKey: "radiusOver100" },
 ];
 
+const GPS_OPT_OUT_KEY = "qc_er_gps_opt_out";
+
 export function ErDashboard() {
   const [lang, setLang] = useState<Language>("fr");
   const [theme, setTheme] = useState<ThemePreference>("light");
@@ -73,6 +75,9 @@ export function ErDashboard() {
   const [showAuthModal, setShowAuthModal] = useState<boolean>(false);
   const [show911Modal, setShow911Modal] = useState<boolean>(false);
   const syncReadyUidRef = useRef<string | null>(null);
+  const [prefsRestored, setPrefsRestored] = useState<boolean>(false);
+  const hasSavedLocationRef = useRef<boolean>(false);
+  const autoLocateDoneRef = useRef<boolean>(false);
   const latestLocalPrefsRef = useRef({
     favoriteIds,
     savedLocation,
@@ -118,6 +123,7 @@ export function ErDashboard() {
         }
       }
       setThemeReady(true);
+      setPrefsRestored(true);
       const savedFavs = localStorage.getItem("qc_er_favorites");
       if (savedFavs) {
         const parsed = JSON.parse(savedFavs);
@@ -145,6 +151,7 @@ export function ErDashboard() {
           setSavedLocation(locObj);
           setUserLocation((prev) => prev ?? { ...locObj, isGps: false });
           setSortMode("nearest");
+          hasSavedLocationRef.current = true;
         }
       }
     } catch {
@@ -355,8 +362,19 @@ export function ErDashboard() {
 
   const handleLocateMe = useCallback(
     (explicit = true) => {
+      if (explicit) {
+        // The user asked for GPS again: forget the saved postal/city location and the session opt-out.
+        try {
+          sessionStorage.removeItem(GPS_OPT_OUT_KEY);
+        } catch {}
+        hasSavedLocationRef.current = false;
+        setSavedLocation(null);
+        try {
+          localStorage.removeItem("qc_er_saved_location");
+        } catch {}
+      }
       if (typeof navigator === "undefined" || !navigator.geolocation) {
-        setLocationError(getCopy(lang).locationError);
+        setLocationError(getCopy(lang).locationOffHint);
         return;
       }
 
@@ -377,7 +395,7 @@ export function ErDashboard() {
           setLocating(false);
         },
         () => {
-          setLocationError(getCopy(lang).locationError);
+          setLocationError(getCopy(lang).locationOffHint);
           setLocating(false);
         },
         { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
@@ -386,6 +404,33 @@ export function ErDashboard() {
     [lang, userSelectedSort]
   );
 
+  // On every open: locate automatically (prompts once if the browser has not decided yet),
+  // unless the user chose a postal code/city or turned GPS off during this session.
+  useEffect(() => {
+    if (!prefsRestored || autoLocateDoneRef.current) return;
+    autoLocateDoneRef.current = true;
+    if (hasSavedLocationRef.current) return;
+    try {
+      if (sessionStorage.getItem(GPS_OPT_OUT_KEY) === "1") return;
+    } catch {}
+
+    const locate = () => handleLocateMe(false);
+    if (typeof navigator !== "undefined" && navigator.permissions?.query) {
+      navigator.permissions
+        .query({ name: "geolocation" })
+        .then((status) => {
+          if (status.state === "denied") {
+            setLocationError(getCopy(lang).locationOffHint);
+            return;
+          }
+          locate();
+        })
+        .catch(locate);
+    } else {
+      locate();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prefsRestored]);
   // Silently locate if geolocation permission was already granted previously
   useEffect(() => {
     if (typeof navigator === "undefined" || !navigator.permissions) return;
@@ -643,22 +688,7 @@ export function ErDashboard() {
       <main className="mx-auto max-w-2xl px-4 pt-4 pb-12">
         {/* Controls Card: Location, Search, Sort & Radius */}
         <section className="rounded-3xl border border-[var(--border-subtle)] bg-[#F5E6D3] dark:bg-[var(--bg-surface)] p-4 shadow-xs space-y-3.5">
-          {/* Location Row */}
-          <div className="flex flex-col sm:flex-row gap-2">
-            <button
-              type="button"
-              onClick={() => handleLocateMe(true)}
-              disabled={locating}
-              className={`inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl px-3.5 text-xs sm:text-sm font-semibold transition-all ${
-                userLocation?.isGps
-                  ? "bg-[#19A89D] dark:bg-[#2E8E97] text-white"
-                  : "bg-[#D6EEF7]/70 dark:bg-[#1C6D75]/45 text-[#0F6E9B] dark:text-[#E2E8F0] hover:bg-[#D6EEF7] dark:hover:bg-[#1C6D75]/65"
-              }`}
-            >
-              <Crosshair className={`h-4 w-4 ${locating ? "animate-spin" : ""}`} />
-              <span>{locating ? t.locating : t.locateMe}</span>
-            </button>
-
+          {/* Location Row: postal code / city, with a small GPS button */}
             <form onSubmit={handlePostalSubmit} className="flex flex-1 gap-1.5">
               <div className="relative flex-1">
                 <MapPin className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
@@ -667,8 +697,22 @@ export function ErDashboard() {
                   value={postalInput}
                   onChange={(e) => setPostalInput(e.target.value)}
                   placeholder={t.usePostalPlaceholder}
-                  className="h-10 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] pl-9 pr-3 text-sm text-[var(--text-strong)] placeholder:text-[var(--text-muted)] focus:border-[#0F6E9B] dark:focus:border-[#6BAFB6] focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] pl-9 pr-10 text-sm text-[var(--text-strong)] placeholder:text-[var(--text-muted)] focus:border-[#0F6E9B] dark:focus:border-[#6BAFB6] focus:outline-none"
                 />
+                <button
+                  type="button"
+                  onClick={() => handleLocateMe(true)}
+                  disabled={locating}
+                  aria-label={t.useGps}
+                  title={t.useGps}
+                  className={`absolute right-1.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 transition-colors hover:bg-[var(--bg-surface-alt)] ${
+                    userLocation?.isGps
+                      ? "text-[#19A89D] dark:text-[#6BAFB6]"
+                      : "text-[var(--text-muted)] hover:text-[#0F6E9B] dark:hover:text-[#6BAFB6]"
+                  }`}
+                >
+                  <Crosshair className={`h-4 w-4 ${locating ? "animate-spin" : ""}`} />
+                </button>
               </div>
               <button
                 type="submit"
@@ -678,48 +722,72 @@ export function ErDashboard() {
                 {geocoding ? t.settingLocation : t.setLocation}
               </button>
             </form>
-          </div>
-
-          {/* Active Location Badge or Error */}
-          {(userLocation || locationError) && (
+          {/* Active Location Badge, locating state, or "location off" hint */}
+          {(userLocation || locating || locationError) && (
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               {userLocation && (
                 <div className="inline-flex items-center gap-1.5 rounded-full bg-[#D6EEF7]/60 dark:bg-[#1C6D75]/40 px-3 py-1 font-medium text-[#0F6E9B] dark:text-[#6BAFB6]">
                   <MapPin className="h-3.5 w-3.5" />
-                  <span>
-                    {userLocation.isGps
-                      ? t.locationActiveGps
-                      : `${t.locationCustom}: ${userLocation.label}`}
-                  </span>
+                  {userLocation.isGps ? (
+                    <span>{t.locationActiveGps}</span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => handleLocateMe(true)}
+                      title={t.useGps}
+                      className="underline-offset-2 hover:underline"
+                    >
+                      {`${t.locationCustom}: ${userLocation.label}`}
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => {
                       if (!userLocation.isGps) {
                         setSavedLocation(null);
+                        hasSavedLocationRef.current = false;
                         try {
                           localStorage.removeItem("qc_er_saved_location");
                         } catch {
                           // Ignore storage errors
                         }
                       }
+                      if (userLocation.isGps) {
+                        try {
+                          sessionStorage.setItem(GPS_OPT_OUT_KEY, "1");
+                        } catch {}
+                      }
                       setUserLocation(null);
                       setRadiusFilter(null);
+                      setLocationError(null);
                     }}
-                    aria-label="Clear location"
+                    aria-label={t.clearLocation}
                     className="ml-1 rounded-full p-0.5 hover:bg-black/10 dark:hover:bg-white/10"
                   >
                     <X className="h-3 w-3" />
                   </button>
                 </div>
               )}
-              {locationError && !userLocation && (
-                <p className="text-xs font-medium text-amber-800 dark:text-amber-300">
-                  {locationError}
+              {!userLocation && locating && (
+                <p className="inline-flex items-center gap-1.5 text-xs text-[#556273] dark:text-[var(--text-muted)]">
+                  <Crosshair className="h-3.5 w-3.5 animate-spin" />
+                  {t.locating}
+                </p>
+              )}
+              {locationError && !userLocation && !locating && (
+                <p className="inline-flex flex-wrap items-center gap-x-1.5 text-xs text-[#556273] dark:text-[var(--text-muted)]">
+                  <span>{locationError}</span>
+                  <button
+                    type="button"
+                    onClick={() => handleLocateMe(true)}
+                    className="font-semibold text-[#0F6E9B] underline-offset-2 hover:underline dark:text-[#6BAFB6]"
+                  >
+                    {t.useGps}
+                  </button>
                 </p>
               )}
             </div>
           )}
-
           {/* Hospital / Region Search Filter */}
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
@@ -744,15 +812,15 @@ export function ErDashboard() {
 
           {/* Sort Mode Toggle: Nearest vs Wait Time */}
           <div className="flex flex-col gap-2.5 pt-0.5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#556273] dark:text-[var(--text-muted)]">
-                {t.sortByLabel}
-              </span>
-              <div className="grid grid-cols-2 rounded-xl bg-white dark:bg-[var(--bg-surface-alt)] p-1 border border-[var(--border-subtle)]">
+            <div
+              role="group"
+              aria-label={t.sortByLabel}
+              className="grid w-full grid-cols-2 rounded-xl bg-white dark:bg-[var(--bg-surface-alt)] p-1 border border-[var(--border-subtle)]"
+            >
                 <button
                   type="button"
                   onClick={() => handleSelectSort("nearest")}
-                  className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-semibold transition-colors ${
+                  className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 min-h-9 py-1.5 text-xs sm:text-sm font-semibold transition-colors ${
                     sortMode === "nearest"
                       ? "bg-[#0F6E9B] dark:bg-[#2E8E97] text-white shadow-xs"
                       : "text-[var(--text-muted)] hover:text-[var(--text-strong)]"
@@ -764,7 +832,7 @@ export function ErDashboard() {
                 <button
                   type="button"
                   onClick={() => handleSelectSort("waitTime")}
-                  className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-semibold transition-colors ${
+                  className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 min-h-9 py-1.5 text-xs sm:text-sm font-semibold transition-colors ${
                     sortMode === "waitTime"
                       ? "bg-[#0F6E9B] dark:bg-[#2E8E97] text-white shadow-xs"
                       : "text-[var(--text-muted)] hover:text-[var(--text-strong)]"
@@ -773,15 +841,14 @@ export function ErDashboard() {
                   <Clock className="h-3.5 w-3.5 shrink-0" />
                   <span>{t.sortWaitTime}</span>
                 </button>
-              </div>
             </div>
 
             {/* 4 Distance Radius Filter Options (Default: all 120 shown) */}
-            <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-col gap-1.5">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#556273] dark:text-[var(--text-muted)]">
                 {t.radiusLabel}
               </span>
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="grid w-full grid-cols-4 gap-1.5" role="group" aria-label={t.radiusLabel}>
                 {RADIUS_OPTIONS.map((opt) => {
                   const active = radiusFilter === opt.value;
                   return (
@@ -789,7 +856,7 @@ export function ErDashboard() {
                       key={opt.value}
                       type="button"
                       onClick={() => handleSelectRadius(opt.value)}
-                      className={`rounded-full px-3 py-1 text-xs font-semibold border transition-all ${
+                      className={`inline-flex min-h-9 w-full items-center justify-center whitespace-nowrap rounded-full px-1.5 py-1 text-xs font-semibold border transition-all ${
                         active
                           ? "border-[#19A89D] dark:border-[#6BAFB6] bg-[#19A89D] dark:bg-[#2E8E97] text-white"
                           : "border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-primary)] hover:border-[#19A89D]/60"
