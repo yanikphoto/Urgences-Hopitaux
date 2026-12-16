@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0F6E9B" />
+<title>Urgences Québec – Hors ligne</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#FBF9F6;color:#334155;padding:24px;box-sizing:border-box;text-align:center}
+  @media (prefers-color-scheme: dark){body{background:#0F2A32;color:#E2E8F0}}
+  img{width:88px;height:88px;border-radius:20px}
+  h1{font-size:1.25rem;margin:18px 0 6px}
+  p{margin:4px 0;line-height:1.45;font-size:.95rem;opacity:.85}
+  button{margin-top:20px;background:#0F6E9B;color:#fff;border:0;border-radius:999px;padding:12px 22px;font-size:1rem;font-weight:600}
+  .alert{margin-top:22px;font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+  <img src="/icons/icon-192.png" alt="" />
+  <h1>Vous êtes hors ligne</h1>
+  <p>Les temps d'attente en direct nécessitent une connexion Internet.</p>
+  <p lang="en">You're offline. Live wait times need an internet connection.</p>
+  <button onclick="location.reload()">Réessayer / Retry</button>
+  <p class="alert"><strong>Urgence vitale ? Composez le 911.</strong></p>
+</main>
+</body>
+</html>

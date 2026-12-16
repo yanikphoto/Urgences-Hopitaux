@@ -33,6 +33,7 @@ import { AuthModal } from "./AuthModal";
 import { BrandLogo } from "./BrandLogo";
 import { Confirm911Modal } from "./Confirm911Modal";
 import { HospitalCard } from "./HospitalCard";
+import { PwaInstall } from "./PwaInstall";
 
 const RADIUS_OPTIONS: Array<{ value: Exclude<RadiusFilter, null>; labelKey: "radius25" | "radius50" | "radius100" | "radiusOver100" }> = [
   { value: "25", labelKey: "radius25" },
@@ -940,6 +941,8 @@ export function ErDashboard() {
         user={authUser}
         onClose={() => setShowAuthModal(false)}
       />
+
+      <PwaInstall lang={lang} />
     </div>
   );
 }

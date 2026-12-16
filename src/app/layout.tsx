@@ -12,6 +12,15 @@ export const metadata: Metadata = {
   title: "Urgences Québec | Temps d'attente en direct",
   description:
     "Consultez en temps réel le temps d'attente estimé dans les 120 salles d'urgence du Québec. Triez par proximité ou par temps d'attente.",
+  applicationName: "Urgences QC",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
