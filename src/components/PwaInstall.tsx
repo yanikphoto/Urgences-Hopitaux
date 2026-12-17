@@ -11,8 +11,12 @@ type BeforeInstallPromptEvent = Event & {
 };
 
 const DISMISS_KEY = "qc_er_install_dismissed_at";
-const IOS_HINT_KEY = "qc_er_ios_hint_seen";
+// iOS hint dismissal lasts for the current browser session only (sessionStorage),
+// so the install hint comes back the next time the link is opened.
+const IOS_HINT_SESSION_KEY = "qc_er_ios_hint_dismissed_session";
 const DISMISS_DAYS = 30;
+
+type Mode = "none" | "android" | "ios" | "ios-inapp";
 
 function isStandalone() {
   if (typeof window === "undefined") return false;
@@ -24,8 +28,17 @@ function isStandalone() {
 }
 
 function isIos() {
-  const ua = navigator.userAgent;
-  return /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const ua = navigator.userAgent || "";
+  const iPadOsDesktopUa = /macintosh/i.test(ua) && navigator.maxTouchPoints > 1;
+  return /iphone|ipad|ipod/i.test(ua) || iPadOsDesktopUa;
+}
+
+// In-app browsers (Messenger, Facebook, Instagram, WhatsApp, etc.) can't add to the Home Screen.
+function isIosInAppBrowser() {
+  const ua = navigator.userAgent || "";
+  return /FBAN|FBAV|FB_IAB|FBIOS|Instagram|WhatsApp|Messenger|Line\/|Twitter|GSA\/|Snapchat|LinkedInApp|Pinterest|TikTok|Bytedance/i.test(
+    ua
+  );
 }
 
 function recentlyDismissed() {
@@ -40,7 +53,7 @@ function recentlyDismissed() {
 export function PwaInstall({ lang }: { lang: Language }) {
   const t = getCopy(lang);
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
-  const [mode, setMode] = useState<"none" | "android" | "ios">("none");
+  const [mode, setMode] = useState<Mode>("none");
 
   // Register the service worker (production only, to keep dev hot-reload clean).
   useEffect(() => {
@@ -70,11 +83,14 @@ export function PwaInstall({ lang }: { lang: Language }) {
 
     let timer: number | undefined;
     if (isIos()) {
-      let seen = false;
+      let dismissedThisSession = false;
       try {
-        seen = localStorage.getItem(IOS_HINT_KEY) === "1";
+        dismissedThisSession = sessionStorage.getItem(IOS_HINT_SESSION_KEY) === "1";
       } catch {}
-      if (!seen) timer = window.setTimeout(() => setMode("ios"), 2500);
+      if (!dismissedThisSession) {
+        const next: Mode = isIosInAppBrowser() ? "ios-inapp" : "ios";
+        timer = window.setTimeout(() => setMode(next), 800);
+      }
     }
 
     return () => {
@@ -86,7 +102,7 @@ export function PwaInstall({ lang }: { lang: Language }) {
 
   const dismiss = () => {
     try {
-      if (mode === "ios") localStorage.setItem(IOS_HINT_KEY, "1");
+      if (mode === "ios" || mode === "ios-inapp") sessionStorage.setItem(IOS_HINT_SESSION_KEY, "1");
       else localStorage.setItem(DISMISS_KEY, String(Date.now()));
     } catch {}
     setMode("none");
@@ -106,7 +122,8 @@ export function PwaInstall({ lang }: { lang: Language }) {
   };
 
   if (mode === "none") return null;
-  const title = mode === "ios" ? t.installIosTitle : t.installTitle;
+  const isIosMode = mode === "ios" || mode === "ios-inapp";
+  const title = isIosMode ? t.installIosTitle : t.installTitle;
 
   return (
     <div
@@ -121,7 +138,9 @@ export function PwaInstall({ lang }: { lang: Language }) {
         <img src="/icons/icon-192.png" alt="" className="h-14 w-14 shrink-0 rounded-2xl shadow-md" />
         <div className="min-w-0 flex-1">
           <p className="text-xl font-extrabold leading-tight text-white dark:text-[#0B1220]">{title}</p>
-          {mode === "ios" ? (
+          {mode === "ios-inapp" ? (
+            <p className="mt-1.5 text-base leading-snug text-slate-200 dark:text-[#1F2937]">{t.installIosInApp}</p>
+          ) : mode === "ios" ? (
             <p className="mt-1.5 text-base leading-snug text-slate-200 dark:text-[#1F2937]">
               {t.installIosStep1}{" "}
               <Share className="inline h-5 w-5 -translate-y-0.5 text-[#5EEAD4] dark:text-[#0B1220]" aria-label="Share" />{" "}

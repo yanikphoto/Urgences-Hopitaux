@@ -104,6 +104,8 @@ export const translations = {
     installIosStep1: "Touchez",
     installIosStep2: "puis",
     installIosAction: "Sur l'écran d'accueil",
+    installIosInApp:
+      "Ce navigateur intégré ne permet pas l'installation. Touchez ••• ou l'icône de partage, choisissez « Ouvrir dans Safari », puis dans Safari : Partager → « Sur l'écran d'accueil ».",
   },
   en: {
     appName: "Quebec ER Wait",
@@ -208,6 +210,8 @@ export const translations = {
     installIosStep1: "Tap",
     installIosStep2: "then",
     installIosAction: "Add to Home Screen",
+    installIosInApp:
+      "This in-app browser can't install apps. Tap ••• or the share icon, choose \"Open in Safari\", then in Safari: Share → \"Add to Home Screen\".",
   },
 } as const;
 
