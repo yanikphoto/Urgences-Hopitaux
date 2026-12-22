@@ -19,7 +19,9 @@ export type IconName =
   | "share"
   | "home"
   | "search"
-  | "locate";
+  | "locate"
+  | "pencil"
+  | "trash";
 
 export function Icon({
   name,
@@ -176,6 +178,22 @@ export function Icon({
         <svg {...common}>
           <circle cx="12" cy="12" r="3" />
           <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+        </svg>
+      );
+    case "pencil":
+      return (
+        <svg {...common}>
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+        </svg>
+      );
+    case "trash":
+      return (
+        <svg {...common}>
+          <path d="M3 6h18" />
+          <path d="M8 6V4h8v2" />
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+          <path d="M10 11v6M14 11v6" />
         </svg>
       );
   }

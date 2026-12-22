@@ -109,7 +109,13 @@ export function ErDashboard() {
   const [alerts, setAlerts] = useState<WaitAlertRule[]>([]);
   const [closurePush, setClosurePush] = useState(false);
   const [checks, setChecks] = useState<boolean[]>([false, false, false, false, false]);
-  const [placeDraft, setPlaceDraft] = useState({ kind: "home" as SavedPlace["kind"], label: "" });
+  const [placeDraft, setPlaceDraft] = useState({ kind: "home" as SavedPlace["kind"], label: "", query: "" });
+  const [placeMessage, setPlaceMessage] = useState<string | null>(null);
+  const [placeSaving, setPlaceSaving] = useState(false);
+  const [editingPlaceId, setEditingPlaceId] = useState<string | null>(null);
+  const [placeEdit, setPlaceEdit] = useState({ label: "", query: "" });
+  const [pendingDeletePlaceId, setPendingDeletePlaceId] = useState<string | null>(null);
+  const [pendingDeleteDoctorId, setPendingDeleteDoctorId] = useState<string | null>(null);
   const [doctorDraft, setDoctorDraft] = useState({ name: "", specialty: "", phone: "", email: "" });
   const [editingDoctorId, setEditingDoctorId] = useState<string | null>(null);
   const [doctorEdit, setDoctorEdit] = useState({ name: "", specialty: "", phone: "", email: "" });
@@ -443,24 +449,101 @@ export function ErDashboard() {
     setPurchaseNote(ent.isPro ? t.restoreOk : t.restoreNone);
   };
 
-  const saveCurrentPlace = () => {
-    if (!userLocation) return;
-    const label =
-      placeDraft.label.trim() ||
-      (placeDraft.kind === "home" ? t.home : placeDraft.kind === "parents" ? t.parents : placeDraft.kind === "chalet" ? t.chalet : t.customPlace);
+  const presetPlaceLabel = (kind: SavedPlace["kind"]) =>
+    kind === "home" ? t.home : kind === "parents" ? t.parents : kind === "chalet" ? t.chalet : t.customPlace;
+
+  const geocodePlace = async (query: string) => {
+    const res = await fetch(`/api/geocode?q=${encodeURIComponent(query)}`);
+    if (!res.ok) return null;
+    return (await res.json()) as { lat: number; lng: number; label: string };
+  };
+
+  const saveCurrentPlace = async () => {
+    const typed = placeDraft.query.trim() || (!userLocation ? placeDraft.label.trim() : "");
+    const query = typed;
+    setPlaceMessage(null);
+    let coords: { lat: number; lng: number } | null = userLocation
+      ? { lat: userLocation.lat, lng: userLocation.lng }
+      : null;
+
+    if (query) {
+      setPlaceSaving(true);
+      try {
+        const resolved = await geocodePlace(query);
+        if (!resolved) {
+          setPlaceMessage(t.locationNotFound);
+          return;
+        }
+        coords = { lat: resolved.lat, lng: resolved.lng };
+      } catch {
+        setPlaceMessage(t.locationNotFound);
+        return;
+      } finally {
+        setPlaceSaving(false);
+      }
+    }
+
+    if (!coords) {
+      setPlaceMessage(t.placeNeedLocation);
+      return;
+    }
+
+    const label = placeDraft.label.trim() || presetPlaceLabel(placeDraft.kind);
     const next = [
       ...places.filter((p) => p.kind !== placeDraft.kind || placeDraft.kind === "custom"),
       {
         id: `${placeDraft.kind}-${Date.now()}`,
         kind: placeDraft.kind,
         label,
-        lat: userLocation.lat,
-        lng: userLocation.lng,
+        lat: coords.lat,
+        lng: coords.lng,
       },
     ];
     setPlaces(next);
     savePlaces(next);
-    setPlaceDraft({ ...placeDraft, label: "" });
+    setPlaceDraft({ ...placeDraft, label: "", query: "" });
+  };
+
+  const savePlaceEdit = async () => {
+    if (!editingPlaceId) return;
+    const current = places.find((place) => place.id === editingPlaceId);
+    if (!current) return;
+    const query = placeEdit.query.trim();
+    let lat = current.lat;
+    let lng = current.lng;
+    if (query) {
+      setPlaceSaving(true);
+      setPlaceMessage(null);
+      try {
+        const resolved = await geocodePlace(query);
+        if (!resolved) {
+          setPlaceMessage(t.locationNotFound);
+          return;
+        }
+        lat = resolved.lat;
+        lng = resolved.lng;
+      } catch {
+        setPlaceMessage(t.locationNotFound);
+        return;
+      } finally {
+        setPlaceSaving(false);
+      }
+    }
+    const next = places.map((place) =>
+      place.id === editingPlaceId
+        ? { ...place, label: placeEdit.label.trim() || place.label, lat, lng }
+        : place
+    );
+    setPlaces(next);
+    savePlaces(next);
+    setEditingPlaceId(null);
+  };
+
+  const deletePlace = (id: string) => {
+    const next = places.filter((place) => place.id !== id);
+    setPlaces(next);
+    savePlaces(next);
+    if (editingPlaceId === id) setEditingPlaceId(null);
   };
 
   const addDoctor = () => {
@@ -1007,19 +1090,71 @@ export function ErDashboard() {
                 <p className="mt-1 text-[13px] text-[var(--text-muted)]">{t.placesDesc}</p>
                 <div className="mt-2 space-y-1.5">
                   {places.map((place) => (
-                    <button
+                    <div
                       key={place.id}
-                      type="button"
-                      onClick={() => {
-                        setUserLocation({ lat: place.lat, lng: place.lng, label: place.label, isGps: false });
-                        setSortMode("nearest");
-                        goTab("er");
-                      }}
-                      className="flex min-h-[46px] w-full items-center justify-between rounded-xl border border-[var(--border-subtle)] px-3"
+                      className="rounded-xl border border-[#D6DEE8] bg-[#F8FAFC] p-3 dark:border-[#6BAFB6]/45 dark:bg-[#2A4A52]"
                     >
-                      <span className="font-semibold">{place.label}</span>
-                      <span>›</span>
-                    </button>
+                      {editingPlaceId === place.id ? (
+                        <div className="grid gap-2">
+                          <input value={placeEdit.label} onChange={(e) => setPlaceEdit({ ...placeEdit, label: e.target.value })} placeholder={t.placeLabel} className="h-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-sm" />
+                          <input value={placeEdit.query} onChange={(e) => setPlaceEdit({ ...placeEdit, query: e.target.value })} placeholder={t.placeQuery} className="h-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-sm" />
+                          <div className="grid grid-cols-2 gap-2">
+                            <button type="button" onClick={() => void savePlaceEdit()} className="h-10 rounded-xl bg-[#0F6E9B] text-sm font-bold text-white dark:bg-[#2E8E97]">{t.savePlace}</button>
+                            <button type="button" onClick={() => setEditingPlaceId(null)} className="h-10 rounded-xl border border-[#19A89D] text-sm font-bold text-[#0F6E9B] dark:text-[#6BAFB6]">{t.cancel}</button>
+                          </div>
+                        </div>
+                      ) : (
+                        <>
+                          <div className="flex items-start justify-between gap-2">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setUserLocation({ lat: place.lat, lng: place.lng, label: place.label, isGps: false });
+                                setSortMode("nearest");
+                                goTab("er");
+                              }}
+                              className="min-h-[36px] flex-1 text-left font-semibold text-[var(--text-strong)]"
+                            >
+                              {place.label} ›
+                            </button>
+                            <div className="flex shrink-0 gap-1.5">
+                              <button
+                                type="button"
+                                aria-label={t.editPlace}
+                                title={t.editPlace}
+                                onClick={() => {
+                                  setEditingPlaceId(place.id);
+                                  setPlaceEdit({ label: place.label, query: "" });
+                                  setPlaceMessage(null);
+                                  setPendingDeletePlaceId(null);
+                                }}
+                                className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#D6EEF7] text-[#0F6E9B] dark:bg-[#1C6D75] dark:text-[#E2E8F0]"
+                              >
+                                <Icon name="pencil" size={15} />
+                              </button>
+                              <button
+                                type="button"
+                                aria-label={t.deletePlace}
+                                title={t.deletePlace}
+                                onClick={() => setPendingDeletePlaceId(place.id)}
+                                className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#FDECEC] text-[#B83B3B] dark:bg-[#9E3838]/35 dark:text-[#FF8A8A]"
+                              >
+                                <Icon name="trash" size={15} />
+                              </button>
+                            </div>
+                          </div>
+                          {pendingDeletePlaceId === place.id && (
+                            <div className="mt-2 rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-2 dark:border-[#9E3838]/50 dark:bg-[#9E3838]/20">
+                              <p className="text-xs font-semibold text-[#9F0712] dark:text-[#FFC9C9]">{t.confirmDeletePlace}</p>
+                              <div className="mt-2 grid grid-cols-2 gap-2">
+                                <button type="button" onClick={() => { deletePlace(place.id); setPendingDeletePlaceId(null); }} className="h-8 rounded-lg bg-[#B83B3B] text-xs font-bold text-white">{t.confirmDelete}</button>
+                                <button type="button" onClick={() => setPendingDeletePlaceId(null)} className="h-8 rounded-lg border border-[var(--border-subtle)] text-xs font-bold">{t.cancel}</button>
+                              </div>
+                            </div>
+                          )}
+                        </>
+                      )}
+                    </div>
                   ))}
                 </div>
                 <div className="mt-3 grid grid-cols-2 gap-2">
@@ -1040,8 +1175,20 @@ export function ErDashboard() {
                     className="h-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 text-sm"
                   />
                 </div>
-                <button type="button" onClick={saveCurrentPlace} disabled={!userLocation} className="mt-2 h-10 w-full rounded-xl bg-[#0F6E9B] text-sm font-bold text-white disabled:opacity-45">
-                  {t.addPlace}
+                <input
+                  value={placeDraft.query}
+                  onChange={(e) => setPlaceDraft({ ...placeDraft, query: e.target.value })}
+                  placeholder={t.placeQuery}
+                  className="mt-2 h-10 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 text-sm"
+                />
+                {placeMessage && <p className="mt-2 text-xs font-semibold text-[#B83B3B] dark:text-[#FF6B6B]">{placeMessage}</p>}
+                <button
+                  type="button"
+                  onClick={() => void saveCurrentPlace()}
+                  disabled={placeSaving}
+                  className="mt-2 h-10 w-full rounded-xl bg-[#0F6E9B] text-sm font-bold text-white disabled:opacity-70 dark:bg-[#2E8E97]"
+                >
+                  {placeSaving ? t.placeSaving : t.addPlace}
                 </button>
               </section>
             )}
@@ -1053,7 +1200,7 @@ export function ErDashboard() {
                 {doctors.map((doc) => (
                   <div
                     key={doc.id}
-                    className="mt-2 rounded-xl border border-[#C9BBA8] bg-[#F5E6D3] p-3 dark:border-[#6BAFB6]/55 dark:bg-[#0F2A32]"
+                    className="mt-2 rounded-xl border border-[#D6DEE8] bg-[#F8FAFC] p-3 dark:border-[#6BAFB6]/45 dark:bg-[#2A4A52]"
                   >
                     {editingDoctorId === doc.id ? (
                       <div className="grid gap-2">
@@ -1068,16 +1215,48 @@ export function ErDashboard() {
                       </div>
                     ) : (
                       <>
-                        <div className="font-bold text-[var(--text-strong)]">{doc.name}</div>
-                        <div className="text-sm text-[var(--text-muted)]">{doc.specialty}</div>
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <div className="font-bold text-[var(--text-strong)]">{doc.name}</div>
+                            <div className="text-sm text-[var(--text-muted)]">{doc.specialty}</div>
+                          </div>
+                          <div className="flex shrink-0 gap-1.5">
+                            <button
+                              type="button"
+                              aria-label={t.editDoctor}
+                              title={t.editDoctor}
+                              onClick={() => {
+                                startDoctorEdit(doc);
+                                setPendingDeleteDoctorId(null);
+                              }}
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#D6EEF7] text-[#0F6E9B] dark:bg-[#1C6D75] dark:text-[#E2E8F0]"
+                            >
+                              <Icon name="pencil" size={15} />
+                            </button>
+                            <button
+                              type="button"
+                              aria-label={t.deleteDoctor}
+                              title={t.deleteDoctor}
+                              onClick={() => setPendingDeleteDoctorId(doc.id)}
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#FDECEC] text-[#B83B3B] dark:bg-[#9E3838]/35 dark:text-[#FF8A8A]"
+                            >
+                              <Icon name="trash" size={15} />
+                            </button>
+                          </div>
+                        </div>
                         <div className="mt-2 flex flex-wrap gap-2">
                           {doc.phone && <a href={formatPhoneHref(doc.phone) || "#"} className="rounded-lg bg-[#0F6E9B] px-3 py-1.5 text-xs font-bold text-white">{t.call}</a>}
                           {doc.email && <a href={`mailto:${doc.email}`} className="rounded-lg border border-[#19A89D] px-3 py-1.5 text-xs font-bold text-[#0F6E9B] dark:text-[#6BAFB6]">{doc.email}</a>}
                         </div>
-                        <div className="mt-2 grid grid-cols-2 gap-2">
-                          <button type="button" onClick={() => startDoctorEdit(doc)} className="h-9 rounded-lg border border-[#0F6E9B] text-xs font-bold text-[#0F6E9B] dark:border-[#6BAFB6] dark:text-[#6BAFB6]">{t.editDoctor}</button>
-                          <button type="button" onClick={() => deleteDoctor(doc.id)} className="h-9 rounded-lg bg-[#B83B3B] text-xs font-bold text-white dark:bg-[#9E3838]">{t.deleteDoctor}</button>
-                        </div>
+                        {pendingDeleteDoctorId === doc.id && (
+                          <div className="mt-2 rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-2 dark:border-[#9E3838]/50 dark:bg-[#9E3838]/20">
+                            <p className="text-xs font-semibold text-[#9F0712] dark:text-[#FFC9C9]">{t.confirmDeleteDoctor}</p>
+                            <div className="mt-2 grid grid-cols-2 gap-2">
+                              <button type="button" onClick={() => { deleteDoctor(doc.id); setPendingDeleteDoctorId(null); }} className="h-8 rounded-lg bg-[#B83B3B] text-xs font-bold text-white">{t.confirmDelete}</button>
+                              <button type="button" onClick={() => setPendingDeleteDoctorId(null)} className="h-8 rounded-lg border border-[var(--border-subtle)] text-xs font-bold">{t.cancel}</button>
+                            </div>
+                          </div>
+                        )}
                       </>
                     )}
                   </div>

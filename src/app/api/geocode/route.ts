@@ -39,7 +39,28 @@ async function geocodePostalWithGeocoderCa(
       error?: unknown;
       standard?: { city?: string; prov?: string };
     };
-    if (data.error || !data.latt || !data.longt) return null;
+    if (data.error || !data.latt || !data.longt) {
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      const retry = await fetch(
+        `https://geocoder.ca/?locate=${encodeURIComponent(compactPostal)}&json=1`,
+        {
+          headers: { "User-Agent": "UrgencesQuebecApp/1.0 (+https://vercel.app)" },
+          cache: "no-store",
+        }
+      );
+      if (!retry.ok) return null;
+      const retryData = (await retry.json()) as typeof data;
+      if (retryData.error || !retryData.latt || !retryData.longt) return null;
+      const retryLat = parseFloat(retryData.latt);
+      const retryLng = parseFloat(retryData.longt);
+      if (!isInsideQuebec(retryLat, retryLng)) return null;
+      const retryCity = retryData.standard?.city?.trim();
+      return {
+        lat: retryLat,
+        lng: retryLng,
+        label: retryCity ? `${formattedLabel} (${retryCity})` : formattedLabel,
+      };
+    }
     const lat = parseFloat(data.latt);
     const lng = parseFloat(data.longt);
     if (!isInsideQuebec(lat, lng)) return null;
@@ -95,7 +116,7 @@ async function geocodeWithNrcan(
 ): Promise<{ lat: number; lng: number; label: string } | null> {
   try {
     const res = await fetch(
-      `https://geogratis.gc.ca/services/geolocation/en/locate?q=${encodeURIComponent(query)}`,
+      `https://www.geolocator.api.geo.ca/geolocation/en/locate?q=${encodeURIComponent(query)}`,
       {
         headers: { "User-Agent": "UrgencesQuebecApp/1.0 (+https://vercel.app)" },
         cache: "no-store",
@@ -104,15 +125,15 @@ async function geocodeWithNrcan(
     if (!res.ok) return null;
     const items = (await res.json()) as Array<{
       title?: string;
+      type?: string;
       geometry?: { coordinates?: [number, number] };
     }>;
     const qcMatch = items.find((item) => {
       const coords = item.geometry?.coordinates;
-      if (!coords) return false;
-      return (
-        (item.title || "").toLowerCase().includes("quebec") &&
-        isInsideQuebec(coords[1], coords[0])
-      );
+      if (!coords || !isInsideQuebec(coords[1], coords[0])) return false;
+      const title = (item.title || "").toLowerCase();
+      const type = (item.type || "").toLowerCase();
+      return title.includes("quebec") || type.includes("postalcode") || /^[ghj]\d[a-z]/i.test(item.title || "");
     });
     if (!qcMatch?.geometry?.coordinates) return null;
     const [lng, lat] = qcMatch.geometry.coordinates;
@@ -156,7 +177,12 @@ export async function GET(request: NextRequest) {
     const formatted = `${postalMatch[1].toUpperCase()} ${postalMatch[2].toUpperCase()}`;
     resolved =
       (await geocodePostalWithGeocoderCa(compact, formatted)) ||
-      (await geocodeWithNominatim(formatted));
+      (await geocodeWithNominatim(formatted)) ||
+      (await geocodeWithNrcan(formatted)) ||
+      (await geocodeWithNrcan(compact.slice(0, 3)));
+    if (resolved && resolved.label === compact.slice(0, 3)) {
+      resolved = { ...resolved, label: formatted };
+    }
   } else if (fsaMatch) {
     const fsa = rawQuery.toUpperCase();
     resolved =
