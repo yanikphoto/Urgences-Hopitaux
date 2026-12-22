@@ -1,8 +1,9 @@
 /* Urgences Québec service worker.
  * Bump VERSION on any change to this file to drop old caches.
- * Live data (/api/*) is NEVER cached: wait times must always come from the network.
+ * HTML, JS, and CSS are network-first so a new Vercel deploy is not hidden by an old cache.
+ * Live data (/api/*) is never cached.
  */
-const VERSION = "urgences-qc-v2";
+const VERSION = "urgences-qc-v4";
 const STATIC_CACHE = VERSION + "-static";
 const PAGES_CACHE = VERSION + "-pages";
 const OFFLINE_URL = "/offline.html";
@@ -18,7 +19,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => !k.startsWith(VERSION)).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((key) => !key.startsWith(VERSION)).map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
@@ -26,9 +27,15 @@ self.addEventListener("activate", (event) => {
 function putInCache(cacheName, req, res) {
   if (res && res.ok && res.type === "basic") {
     const copy = res.clone();
-    caches.open(cacheName).then((c) => c.put(req, copy));
+    caches.open(cacheName).then((cache) => cache.put(req, copy));
   }
   return res;
+}
+
+function networkFirst(req, cacheName) {
+  return fetch(req)
+    .then((res) => putInCache(cacheName, req, res))
+    .catch(() => caches.match(req));
 }
 
 self.addEventListener("fetch", (event) => {
@@ -37,28 +44,25 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Live data and API routes: straight to the network, never cached.
   if (url.pathname.startsWith("/api/")) return;
 
-  // Pages: network-first so users always get the latest app; cached copy only when offline.
-  if (req.mode === "navigate") {
+  if (req.mode === "navigate" || url.pathname === "/sw.js") {
     event.respondWith(
-      fetch(req)
-        .then((res) => putInCache(PAGES_CACHE, req, res))
-        .catch(() => caches.match(req).then((cached) => cached || caches.match(OFFLINE_URL)))
+      networkFirst(req, PAGES_CACHE).then((cached) => cached || caches.match(OFFLINE_URL))
     );
     return;
   }
 
-  // Next.js build assets are content-hashed and immutable: cache-first is safe.
-  if (url.pathname.startsWith("/_next/static/")) {
-    event.respondWith(
-      caches.match(req).then((cached) => cached || fetch(req).then((res) => putInCache(STATIC_CACHE, req, res)))
-    );
+  // App bundles and styles: always try the network first so a new deploy replaces old files.
+  if (
+    url.pathname.startsWith("/_next/static/") ||
+    req.destination === "script" ||
+    req.destination === "style"
+  ) {
+    event.respondWith(networkFirst(req, STATIC_CACHE).then((cached) => cached || fetch(req)));
     return;
   }
 
-  // Icons, images, fonts: serve cached, refresh in the background.
   if (url.pathname.startsWith("/icons/") || req.destination === "image" || req.destination === "font") {
     event.respondWith(
       caches.match(req).then((cached) => {
@@ -69,5 +73,4 @@ self.addEventListener("fetch", (event) => {
       })
     );
   }
-  // Everything else: default network behaviour.
 });

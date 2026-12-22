@@ -372,12 +372,13 @@ export function ErDashboard() {
         const hay = `${h.name} ${h.address} ${h.region}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
-      if (radiusFilter && userLocation) {
+      // 25/50/100 km cap the list. "> 100 km" removes the cap and keeps every hospital,
+      // including those closer than 100 km, so Distance sort still starts with the nearest.
+      if (radiusFilter && radiusFilter !== "over100" && userLocation) {
         if (h.distanceKm == null) return false;
         if (radiusFilter === "25" && h.distanceKm > 25) return false;
         if (radiusFilter === "50" && h.distanceKm > 50) return false;
         if (radiusFilter === "100" && h.distanceKm > 100) return false;
-        if (radiusFilter === "over100" && h.distanceKm <= 100) return false;
       }
       if (isPro && specFilter !== "all" && !h.specialties.includes(specFilter)) return false;
       return true;
@@ -1059,7 +1060,12 @@ export function ErDashboard() {
               ].map(([label, free]) => (
                 <div key={String(label)} className={`grid grid-cols-[1fr_64px_64px] items-center border-t border-[var(--border-subtle)] px-3 py-2.5 ${free ? "bg-[var(--bg-surface)]" : "bg-[#FEF9C3] dark:bg-[rgba(250,204,21,0.14)]"}`}>
                   <span className={`text-sm ${free ? "text-[var(--text-strong)]" : "text-[#713F12] dark:text-[#FEF9C3]"}`}>{label}</span>
-                  <span className={`flex justify-center font-extrabold ${free ? "text-[#10B981]" : "text-[#B83B3B] dark:text-[#9E3838]"}`}>{free ? <Icon name="check" size={16} /> : "—"}</span>
+                  <span
+                    className="flex justify-center text-lg font-extrabold leading-none"
+                    style={{ color: free ? "#10B981" : theme === "dark" ? "#FF6B6B" : "#B83B3B" }}
+                  >
+                    {free ? <Icon name="check" size={16} /> : "—"}
+                  </span>
                   <span className="flex justify-center text-[#10B981]"><Icon name="check" size={16} /></span>
                 </div>
               ))}

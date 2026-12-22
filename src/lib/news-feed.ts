@@ -24,7 +24,7 @@ const FALLBACK_NEWS: NewsItem[] = [
     title: "Avant d'aller à l'urgence, pensez au 811 ou au GAP",
     summary:
       "Pour un problème qui n'est pas une urgence vitale, Info-Santé 811 et le Guichet d'accès à la première ligne peuvent vous orienter.",
-    url: "https://www.quebec.ca/sante/trouver-une-ressource/info-sante-811",
+    url: "https://www.rvsq.gouv.qc.ca/accueil/index.html",
     region: null,
   },
 ];
