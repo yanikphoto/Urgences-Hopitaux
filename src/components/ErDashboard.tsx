@@ -143,6 +143,7 @@ export function ErDashboard() {
     setTab(next);
     setSelectedId(null);
     if (next !== "pro") setProHighlight("");
+    window.scrollTo({ top: 0, left: 0 });
   };
 
   useEffect(() => {
