@@ -645,7 +645,7 @@ export function ErDashboard() {
         </div>
       )}
 
-      <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[var(--bg-page)] shadow-[0_1px_0_rgba(15,23,42,0.06)] dark:shadow-[0_1px_0_rgba(107,175,182,0.18)] pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex max-w-2xl items-center justify-between gap-1.5 px-3 py-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo-cross.png" alt="Urgences Québec" width={36} height={36} className="h-9 w-9 shrink-0" />
