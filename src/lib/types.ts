@@ -1,8 +1,10 @@
 export type Language = "fr" | "en";
 export type ThemePreference = "light" | "dark";
-export type SortMode = "nearest" | "waitTime";
+export type SortMode = "nearest" | "waitTime" | "totalTime";
 export type RadiusFilter = "25" | "50" | "100" | "over100" | null;
 export type WaitCategory = "green" | "yellow" | "red" | "gray";
+export type SpecialtyTag = "ped" | "trauma" | "mat";
+export type AppTab = "er" | "alerts" | "help" | "pro";
 
 export interface PermanentHospital {
   id: string;
@@ -20,6 +22,7 @@ export interface PermanentHospital {
   mainPhoneDisplay: string | null;
   phoneSource: "er" | "main" | "none" | "error";
   lastVerifiedAt: string;
+  specialties: SpecialtyTag[];
 }
 
 export interface HospitalLiveStatus {
@@ -36,6 +39,7 @@ export interface HospitalLiveStatus {
   erPhoneExtension: string | null;
   phoneSource: "er" | "main" | "none" | "error";
   lastVerifiedAt: string;
+  specialties: SpecialtyTag[];
   waitMinutes: number | null;
   waitDisplay: string | null;
   waitCategory: WaitCategory;
@@ -47,6 +51,7 @@ export interface HospitalLiveStatus {
 }
 
 export interface ErStatusResponse {
+  region: string;
   updatedAt: string;
   sourceNotice: string | null;
   totalCount: number;

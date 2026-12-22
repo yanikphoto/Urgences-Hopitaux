@@ -1,4 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest } from "next/server";
+import { corsJson, corsOptions } from "@/lib/api-cors";
 
 const geocodeCache = new Map<
   string,
@@ -122,10 +123,14 @@ async function geocodeWithNrcan(
   }
 }
 
+export function OPTIONS() {
+  return corsOptions();
+}
+
 export async function GET(request: NextRequest) {
   const rawQuery = (request.nextUrl.searchParams.get("q") || "").trim();
   if (!rawQuery || rawQuery.length < 2) {
-    return NextResponse.json({ error: "Query too short" }, { status: 400 });
+    return corsJson({ error: "Query too short" }, { status: 400 });
   }
 
   const postalMatch = rawQuery.match(FULL_POSTAL_RE);
@@ -137,7 +142,7 @@ export async function GET(request: NextRequest) {
 
   const cached = geocodeCache.get(normalizedKey);
   if (cached && cached.expiresAt > Date.now()) {
-    return NextResponse.json({
+    return corsJson({
       lat: cached.lat,
       lng: cached.lng,
       label: cached.label,
@@ -164,7 +169,7 @@ export async function GET(request: NextRequest) {
   }
 
   if (!resolved) {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
+    return corsJson({ error: "Not found" }, { status: 404 });
   }
 
   geocodeCache.set(normalizedKey, {
@@ -172,5 +177,5 @@ export async function GET(request: NextRequest) {
     expiresAt: Date.now() + 24 * 60 * 60 * 1000,
   });
 
-  return NextResponse.json(resolved);
+  return corsJson(resolved);
 }

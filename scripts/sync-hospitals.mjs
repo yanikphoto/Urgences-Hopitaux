@@ -232,8 +232,23 @@ async function enrichHospital(hospital) {
   }
 }
 
+async function loadExistingSpecialties() {
+  try {
+    const raw = await fs.readFile(path.join(process.cwd(), "src", "data", "hospitals.json"), "utf8");
+    const parsed = JSON.parse(raw);
+    const map = new Map();
+    for (const hospital of parsed.hospitals || []) {
+      map.set(hospital.id, Array.isArray(hospital.specialties) ? hospital.specialties : []);
+    }
+    return map;
+  } catch {
+    return new Map();
+  }
+}
+
 async function run() {
   console.log("Fetching all Quebec ER listings from quebec.ca...");
+  const specialtyMap = await loadExistingSpecialties();
   const basics = await fetchAllHospitalBasics();
   console.log(`Found ${basics.length} hospitals. Enriching coordinates & ER phone numbers...`);
 
@@ -242,7 +257,12 @@ async function run() {
   for (let i = 0; i < basics.length; i += batchSize) {
     const batch = basics.slice(i, i + batchSize);
     const results = await Promise.all(batch.map(enrichHospital));
-    enriched.push(...results);
+    enriched.push(
+      ...results.map((hospital) => ({
+        ...hospital,
+        specialties: specialtyMap.get(hospital.id) || hospital.specialties || [],
+      }))
+    );
     console.log(`Processed ${Math.min(i + batchSize, basics.length)} / ${basics.length}`);
   }
 

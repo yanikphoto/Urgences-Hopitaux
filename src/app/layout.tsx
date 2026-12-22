@@ -11,7 +11,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Urgences Québec | Temps d'attente en direct",
   description:
-    "Consultez en temps réel le temps d'attente estimé dans les 120 salles d'urgence du Québec. Triez par proximité ou par temps d'attente.",
+    "Temps d'attente en direct dans les urgences du Québec. Live Quebec ER wait times. Information seulement — composez le 911 en cas d'urgence.",
   applicationName: "Urgences QC",
   icons: {
     icon: [

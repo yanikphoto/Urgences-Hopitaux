@@ -2,7 +2,7 @@
  * Bump VERSION on any change to this file to drop old caches.
  * Live data (/api/*) is NEVER cached: wait times must always come from the network.
  */
-const VERSION = "urgences-qc-v1";
+const VERSION = "urgences-qc-v2";
 const STATIC_CACHE = VERSION + "-static";
 const PAGES_CACHE = VERSION + "-pages";
 const OFFLINE_URL = "/offline.html";
