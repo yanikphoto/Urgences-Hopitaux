@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { corsJson, corsOptions } from "@/lib/api-cors";
 import { getRegionProvider } from "@/lib/providers";
+import { appendSnapshots, readSnapshots } from "@/lib/snapshots-store";
 
 export const dynamic = "force-dynamic";
 
@@ -13,6 +14,15 @@ export async function GET(request: NextRequest) {
   try {
     const provider = getRegionProvider(region);
     const payload = await provider.fetchLiveStatus();
+    try {
+      const store = await readSnapshots();
+      const ageMs = store.updatedAt ? Date.now() - Date.parse(store.updatedAt) : Infinity;
+      if (ageMs >= 50 * 60 * 1000) {
+        await appendSnapshots(payload.hospitals.map((h) => ({ id: h.id, waitMinutes: h.waitMinutes })));
+      }
+    } catch {
+      // History logging must never block live wait times
+    }
     return corsJson(payload, {
       headers: {
         "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",

@@ -7,6 +7,7 @@ The web/PWA build stays on Vercel (`npm run build`). Native iPhone and Android a
 1. Push to `main` and wait for Vercel to deploy `https://urgences-hopitaux.vercel.app`.
 2. On the live site, use the **Aperçu Gratuit / Pro** bar to check every tab in both tiers.
 3. Native store builds hide that bar automatically. To hide it on a web preview too, set `NEXT_PUBLIC_HIDE_PREVIEW_BAR=true` in Vercel.
+4. Wait-time history is saved when people open the app, and once a day by Vercel Cron. The free Hobby plan only allows daily cron jobs.
 
 ## 2. One-time native project setup
 
