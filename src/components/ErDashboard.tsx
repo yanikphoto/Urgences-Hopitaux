@@ -111,6 +111,8 @@ export function ErDashboard() {
   const [checks, setChecks] = useState<boolean[]>([false, false, false, false, false]);
   const [placeDraft, setPlaceDraft] = useState({ kind: "home" as SavedPlace["kind"], label: "" });
   const [doctorDraft, setDoctorDraft] = useState({ name: "", specialty: "", phone: "", email: "" });
+  const [editingDoctorId, setEditingDoctorId] = useState<string | null>(null);
+  const [doctorEdit, setDoctorEdit] = useState({ name: "", specialty: "", phone: "", email: "" });
 
   const [newsItems, setNewsItems] = useState<Array<{ id: string; title: string; summary: string; source: string; url: string | null; kind: string }>>([]);
   const [closureItems, setClosureItems] = useState<typeof newsItems>([]);
@@ -476,6 +478,41 @@ export function ErDashboard() {
     setDoctors(next);
     saveDoctors(next);
     setDoctorDraft({ name: "", specialty: "", phone: "", email: "" });
+  };
+
+  const startDoctorEdit = (doc: SavedDoctor) => {
+    setEditingDoctorId(doc.id);
+    setDoctorEdit({
+      name: doc.name,
+      specialty: doc.specialty,
+      phone: doc.phone,
+      email: doc.email,
+    });
+  };
+
+  const saveDoctorEdit = () => {
+    if (!editingDoctorId || !doctorEdit.name.trim()) return;
+    const next = doctors.map((doc) =>
+      doc.id === editingDoctorId
+        ? {
+            ...doc,
+            name: doctorEdit.name.trim(),
+            specialty: doctorEdit.specialty.trim(),
+            phone: doctorEdit.phone.trim(),
+            email: doctorEdit.email.trim(),
+          }
+        : doc
+    );
+    setDoctors(next);
+    saveDoctors(next);
+    setEditingDoctorId(null);
+  };
+
+  const deleteDoctor = (id: string) => {
+    const next = doctors.filter((doc) => doc.id !== id);
+    setDoctors(next);
+    saveDoctors(next);
+    if (editingDoctorId === id) setEditingDoctorId(null);
   };
 
   const formattedUpdatedAt = useMemo(() => {
@@ -1014,13 +1051,35 @@ export function ErDashboard() {
                 <h2 className="text-base font-extrabold">{t.doctorsTitle}</h2>
                 <p className="mt-1 text-[13px] text-[var(--text-muted)]">{t.doctorsDesc}</p>
                 {doctors.map((doc) => (
-                  <div key={doc.id} className="mt-2 rounded-xl border border-[var(--border-subtle)] p-3">
-                    <div className="font-bold">{doc.name}</div>
-                    <div className="text-sm text-[var(--text-muted)]">{doc.specialty}</div>
-                    <div className="mt-2 flex gap-2">
-                      {doc.phone && <a href={formatPhoneHref(doc.phone) || "#"} className="rounded-lg bg-[#0F6E9B] px-3 py-1.5 text-xs font-bold text-white">{t.call}</a>}
-                      {doc.email && <a href={`mailto:${doc.email}`} className="rounded-lg border border-[#19A89D] px-3 py-1.5 text-xs font-bold text-[#0F6E9B]">{doc.email}</a>}
-                    </div>
+                  <div
+                    key={doc.id}
+                    className="mt-2 rounded-xl border border-[#C9BBA8] bg-[#F5E6D3] p-3 dark:border-[#6BAFB6]/55 dark:bg-[#0F2A32]"
+                  >
+                    {editingDoctorId === doc.id ? (
+                      <div className="grid gap-2">
+                        <input value={doctorEdit.name} onChange={(e) => setDoctorEdit({ ...doctorEdit, name: e.target.value })} placeholder={t.doctorName} className="h-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-sm" />
+                        <input value={doctorEdit.specialty} onChange={(e) => setDoctorEdit({ ...doctorEdit, specialty: e.target.value })} placeholder={t.doctorSpecialty} className="h-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-sm" />
+                        <input value={doctorEdit.phone} onChange={(e) => setDoctorEdit({ ...doctorEdit, phone: e.target.value })} placeholder={t.doctorPhone} className="h-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-sm" />
+                        <input value={doctorEdit.email} onChange={(e) => setDoctorEdit({ ...doctorEdit, email: e.target.value })} placeholder={t.doctorEmail} className="h-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-sm" />
+                        <div className="grid grid-cols-2 gap-2">
+                          <button type="button" onClick={saveDoctorEdit} className="h-10 rounded-xl bg-[#0F6E9B] text-sm font-bold text-white dark:bg-[#2E8E97]">{t.saveDoctor}</button>
+                          <button type="button" onClick={() => setEditingDoctorId(null)} className="h-10 rounded-xl border border-[#19A89D] text-sm font-bold text-[#0F6E9B] dark:text-[#6BAFB6]">{t.cancel}</button>
+                        </div>
+                      </div>
+                    ) : (
+                      <>
+                        <div className="font-bold text-[var(--text-strong)]">{doc.name}</div>
+                        <div className="text-sm text-[var(--text-muted)]">{doc.specialty}</div>
+                        <div className="mt-2 flex flex-wrap gap-2">
+                          {doc.phone && <a href={formatPhoneHref(doc.phone) || "#"} className="rounded-lg bg-[#0F6E9B] px-3 py-1.5 text-xs font-bold text-white">{t.call}</a>}
+                          {doc.email && <a href={`mailto:${doc.email}`} className="rounded-lg border border-[#19A89D] px-3 py-1.5 text-xs font-bold text-[#0F6E9B] dark:text-[#6BAFB6]">{doc.email}</a>}
+                        </div>
+                        <div className="mt-2 grid grid-cols-2 gap-2">
+                          <button type="button" onClick={() => startDoctorEdit(doc)} className="h-9 rounded-lg border border-[#0F6E9B] text-xs font-bold text-[#0F6E9B] dark:border-[#6BAFB6] dark:text-[#6BAFB6]">{t.editDoctor}</button>
+                          <button type="button" onClick={() => deleteDoctor(doc.id)} className="h-9 rounded-lg bg-[#B83B3B] text-xs font-bold text-white dark:bg-[#9E3838]">{t.deleteDoctor}</button>
+                        </div>
+                      </>
+                    )}
                   </div>
                 ))}
                 <div className="mt-3 grid gap-2">
