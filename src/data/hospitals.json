@@ -18,7 +18,8 @@
       "mainPhone": "+1-418-748-6435",
       "mainPhoneDisplay": "418 748-6435",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:20.494Z"
+      "lastVerifiedAt": "2026-12-09T14:03:20.494Z",
+      "specialties": []
     },
     {
       "id": "528",
@@ -35,7 +36,8 @@
       "mainPhone": "+1-819-638-8991",
       "mainPhoneDisplay": "819 638-8991",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:20.094Z"
+      "lastVerifiedAt": "2026-12-09T14:03:20.094Z",
+      "specialties": []
     },
     {
       "id": "527",
@@ -52,7 +54,8 @@
       "mainPhone": "+1-819-739-2515",
       "mainPhoneDisplay": "819 739-2515",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:20.233Z"
+      "lastVerifiedAt": "2026-12-09T14:03:20.233Z",
+      "specialties": []
     },
     {
       "id": "526",
@@ -69,7 +72,8 @@
       "mainPhone": "+1-819-755-4881",
       "mainPhoneDisplay": "819 755-4881",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:20.188Z"
+      "lastVerifiedAt": "2026-12-09T14:03:20.188Z",
+      "specialties": []
     },
     {
       "id": "525",
@@ -86,7 +90,8 @@
       "mainPhone": "+1-418-745-2591",
       "mainPhoneDisplay": "418 745-2591",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:20.143Z"
+      "lastVerifiedAt": "2026-12-09T14:03:20.143Z",
+      "specialties": []
     },
     {
       "id": "1102474",
@@ -103,7 +108,10 @@
       "mainPhone": "+1-514-890-8000",
       "mainPhoneDisplay": "514 890-8000",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:20.362Z"
+      "lastVerifiedAt": "2026-12-09T14:03:20.362Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "462",
@@ -120,7 +128,12 @@
       "mainPhone": "+1-418-525-4444",
       "mainPhoneDisplay": "418 525-4444",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:20.543Z"
+      "lastVerifiedAt": "2026-12-09T14:03:20.543Z",
+      "specialties": [
+        "ped",
+        "trauma",
+        "mat"
+      ]
     },
     {
       "id": "289539",
@@ -137,7 +150,10 @@
       "mainPhone": "+1-514-345-3511",
       "mainPhoneDisplay": "514 345-3511",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:20.175Z"
+      "lastVerifiedAt": "2026-12-09T14:03:20.175Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "515",
@@ -154,7 +170,8 @@
       "mainPhone": "+1-418-868-1000",
       "mainPhoneDisplay": "418 868-1000",
       "phoneSource": "main",
-      "lastVerifiedAt": "2026-12-09T14:03:20.265Z"
+      "lastVerifiedAt": "2026-12-09T14:03:20.265Z",
+      "specialties": []
     },
     {
       "id": "163521",
@@ -171,7 +188,8 @@
       "mainPhone": "+1-819-228-2731",
       "mainPhoneDisplay": "819 228-2731",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:20.297Z"
+      "lastVerifiedAt": "2026-12-09T14:03:20.297Z",
+      "specialties": []
     },
     {
       "id": "918",
@@ -188,7 +206,8 @@
       "mainPhone": "+1-418-842-3651",
       "mainPhoneDisplay": "418 842-3651",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:21.021Z"
+      "lastVerifiedAt": "2026-12-09T14:03:21.021Z",
+      "specialties": []
     },
     {
       "id": "668",
@@ -205,7 +224,8 @@
       "mainPhone": "+1-819-293-2071",
       "mainPhoneDisplay": "819 293-2071",
       "phoneSource": "main",
-      "lastVerifiedAt": "2026-12-09T14:03:20.856Z"
+      "lastVerifiedAt": "2026-12-09T14:03:20.856Z",
+      "specialties": []
     },
     {
       "id": "145610",
@@ -222,7 +242,8 @@
       "mainPhone": "+1-450-562-3761",
       "mainPhoneDisplay": "450 562-3761",
       "phoneSource": "main",
-      "lastVerifiedAt": "2026-12-09T14:03:20.956Z"
+      "lastVerifiedAt": "2026-12-09T14:03:20.956Z",
+      "specialties": []
     },
     {
       "id": "1190",
@@ -239,7 +260,8 @@
       "mainPhone": "+1-418-435-5150",
       "mainPhoneDisplay": "418 435-5150",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:20.900Z"
+      "lastVerifiedAt": "2026-12-09T14:03:20.900Z",
+      "specialties": []
     },
     {
       "id": "367",
@@ -256,7 +278,8 @@
       "mainPhone": "+1-844-962-4263",
       "mainPhoneDisplay": "1 844 962-4263",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:20.974Z"
+      "lastVerifiedAt": "2026-12-09T14:03:20.974Z",
+      "specialties": []
     },
     {
       "id": "542",
@@ -273,7 +296,8 @@
       "mainPhone": "+1-418-587-2212",
       "mainPhoneDisplay": "418 587-2212",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:21.011Z"
+      "lastVerifiedAt": "2026-12-09T14:03:21.011Z",
+      "specialties": []
     },
     {
       "id": "576",
@@ -290,7 +314,8 @@
       "mainPhone": "+1-819-287-4442",
       "mainPhoneDisplay": "819 287-4442",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:20.906Z"
+      "lastVerifiedAt": "2026-12-09T14:03:20.906Z",
+      "specialties": []
     },
     {
       "id": "712",
@@ -307,7 +332,8 @@
       "mainPhone": "+1-418-393-2572",
       "mainPhoneDisplay": "418 393-2572",
       "phoneSource": "main",
-      "lastVerifiedAt": "2026-12-09T14:03:20.886Z"
+      "lastVerifiedAt": "2026-12-09T14:03:20.886Z",
+      "specialties": []
     },
     {
       "id": "351",
@@ -324,7 +350,8 @@
       "mainPhone": "+1-418-461-2144",
       "mainPhoneDisplay": "418 461-2144",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:21.025Z"
+      "lastVerifiedAt": "2026-12-09T14:03:21.025Z",
+      "specialties": []
     },
     {
       "id": "566",
@@ -341,7 +368,8 @@
       "mainPhone": "+1-418-538-2212",
       "mainPhoneDisplay": "418 538-2212",
       "phoneSource": "main",
-      "lastVerifiedAt": "2026-12-09T14:03:21.016Z"
+      "lastVerifiedAt": "2026-12-09T14:03:21.016Z",
+      "specialties": []
     },
     {
       "id": "254873",
@@ -358,7 +386,8 @@
       "mainPhone": "+1-819-849-9102",
       "mainPhoneDisplay": "819 849-9102",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:21.432Z"
+      "lastVerifiedAt": "2026-12-09T14:03:21.432Z",
+      "specialties": []
     },
     {
       "id": "699",
@@ -375,7 +404,8 @@
       "mainPhone": "+1-819-333-2311",
       "mainPhoneDisplay": "819 333-2311",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:21.440Z"
+      "lastVerifiedAt": "2026-12-09T14:03:21.440Z",
+      "specialties": []
     },
     {
       "id": "536856",
@@ -392,7 +422,8 @@
       "mainPhone": "+1-819-683-3000",
       "mainPhoneDisplay": "819 683-3000",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:21.458Z"
+      "lastVerifiedAt": "2026-12-09T14:03:21.458Z",
+      "specialties": []
     },
     {
       "id": "255131",
@@ -409,7 +440,8 @@
       "mainPhone": "+1-819-843-2572",
       "mainPhoneDisplay": "819 843-2572",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:21.359Z"
+      "lastVerifiedAt": "2026-12-09T14:03:21.359Z",
+      "specialties": []
     },
     {
       "id": "288592",
@@ -426,7 +458,8 @@
       "mainPhone": "+1-418-766-2572",
       "mainPhoneDisplay": "418 766-2572",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:21.408Z"
+      "lastVerifiedAt": "2026-12-09T14:03:21.408Z",
+      "specialties": []
     },
     {
       "id": "465",
@@ -443,7 +476,8 @@
       "mainPhone": "+1-819-275-2118",
       "mainPhoneDisplay": "819 275-2118",
       "phoneSource": "main",
-      "lastVerifiedAt": "2026-12-09T14:03:21.380Z"
+      "lastVerifiedAt": "2026-12-09T14:03:21.380Z",
+      "specialties": []
     },
     {
       "id": "823",
@@ -460,7 +494,8 @@
       "mainPhone": "+1-418-268-3571",
       "mainPhoneDisplay": "418 268-3571",
       "phoneSource": "main",
-      "lastVerifiedAt": "2026-12-09T14:03:21.544Z"
+      "lastVerifiedAt": "2026-12-09T14:03:21.544Z",
+      "specialties": []
     },
     {
       "id": "273998",
@@ -477,7 +512,8 @@
       "mainPhone": "+1-418-337-4611",
       "mainPhoneDisplay": "418 337-4611",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:21.378Z"
+      "lastVerifiedAt": "2026-12-09T14:03:21.378Z",
+      "specialties": []
     },
     {
       "id": "145939",
@@ -494,7 +530,10 @@
       "mainPhone": "+1-819-324-4000",
       "mainPhoneDisplay": "819 324-4000",
       "phoneSource": "main",
-      "lastVerifiedAt": "2026-12-09T14:03:21.361Z"
+      "lastVerifiedAt": "2026-12-09T14:03:21.361Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "938",
@@ -511,7 +550,8 @@
       "mainPhone": "+1-418-827-3726",
       "mainPhoneDisplay": "418 827-3726",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:21.396Z"
+      "lastVerifiedAt": "2026-12-09T14:03:21.396Z",
+      "specialties": []
     },
     {
       "id": "666",
@@ -528,7 +568,8 @@
       "mainPhone": "+1-418-851-1111",
       "mainPhoneDisplay": "418 851-1111",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:21.934Z"
+      "lastVerifiedAt": "2026-12-09T14:03:21.934Z",
+      "specialties": []
     },
     {
       "id": "342",
@@ -545,7 +586,8 @@
       "mainPhone": "+1-819-627-3385",
       "mainPhoneDisplay": "819 627-3385",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:21.971Z"
+      "lastVerifiedAt": "2026-12-09T14:03:21.971Z",
+      "specialties": []
     },
     {
       "id": "551",
@@ -562,7 +604,8 @@
       "mainPhone": "+1-819-629-2420",
       "mainPhoneDisplay": "819 629-2420",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:21.956Z"
+      "lastVerifiedAt": "2026-12-09T14:03:21.956Z",
+      "specialties": []
     },
     {
       "id": "541",
@@ -579,7 +622,8 @@
       "mainPhone": "+1-418-233-2931",
       "mainPhoneDisplay": "418 233-2931",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:21.928Z"
+      "lastVerifiedAt": "2026-12-09T14:03:21.928Z",
+      "specialties": []
     },
     {
       "id": "47557",
@@ -596,7 +640,8 @@
       "mainPhone": "+1-819-879-7151",
       "mainPhoneDisplay": "819 879-7151",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:22.935Z"
+      "lastVerifiedAt": "2026-12-09T14:03:22.935Z",
+      "specialties": []
     },
     {
       "id": "61",
@@ -613,7 +658,8 @@
       "mainPhone": "+1-819-583-0330",
       "mainPhoneDisplay": "819 583-0330",
       "phoneSource": "main",
-      "lastVerifiedAt": "2026-12-09T14:03:21.999Z"
+      "lastVerifiedAt": "2026-12-09T14:03:21.999Z",
+      "specialties": []
     },
     {
       "id": "616",
@@ -630,7 +676,8 @@
       "mainPhone": "+1-819-523-4581",
       "mainPhoneDisplay": "819 523-4581",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:22.029Z"
+      "lastVerifiedAt": "2026-12-09T14:03:22.029Z",
+      "specialties": []
     },
     {
       "id": "613",
@@ -647,7 +694,8 @@
       "mainPhone": "+1-418-380-8993",
       "mainPhoneDisplay": "418 380-8993",
       "phoneSource": "main",
-      "lastVerifiedAt": "2026-12-09T14:03:21.953Z"
+      "lastVerifiedAt": "2026-12-09T14:03:21.953Z",
+      "specialties": []
     },
     {
       "id": "801",
@@ -664,7 +712,12 @@
       "mainPhone": "+1-514-345-4931",
       "mainPhoneDisplay": "514 345-4931",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:21.821Z"
+      "lastVerifiedAt": "2026-12-09T14:03:21.821Z",
+      "specialties": [
+        "ped",
+        "trauma",
+        "mat"
+      ]
     },
     {
       "id": "424",
@@ -681,7 +734,10 @@
       "mainPhone": "+1-819-346-1110",
       "mainPhoneDisplay": "819 346-1110",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:21.907Z"
+      "lastVerifiedAt": "2026-12-09T14:03:21.907Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "425",
@@ -698,7 +754,8 @@
       "mainPhone": "+1-819-346-1110",
       "mainPhoneDisplay": "819 346-1110",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:23.411Z"
+      "lastVerifiedAt": "2026-12-09T14:03:23.411Z",
+      "specialties": []
     },
     {
       "id": "595",
@@ -715,7 +772,8 @@
       "mainPhone": "+1-418-859-2450",
       "mainPhoneDisplay": "418 859-2450",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:23.263Z"
+      "lastVerifiedAt": "2026-12-09T14:03:23.263Z",
+      "specialties": []
     },
     {
       "id": "31580",
@@ -732,7 +790,8 @@
       "mainPhone": "+1-819-983-7341",
       "mainPhoneDisplay": "819 983-7341",
       "phoneSource": "main",
-      "lastVerifiedAt": "2026-12-09T14:03:23.365Z"
+      "lastVerifiedAt": "2026-12-09T14:03:23.365Z",
+      "specialties": []
     },
     {
       "id": "713",
@@ -749,7 +808,8 @@
       "mainPhone": "+1-418-784-2572",
       "mainPhoneDisplay": "418 784-2572",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:23.305Z"
+      "lastVerifiedAt": "2026-12-09T14:03:23.305Z",
+      "specialties": []
     },
     {
       "id": "358270",
@@ -766,7 +826,8 @@
       "mainPhone": "+1-418-752-2572",
       "mainPhoneDisplay": "418 752-2572",
       "phoneSource": "main",
-      "lastVerifiedAt": "2026-12-09T14:03:23.344Z"
+      "lastVerifiedAt": "2026-12-09T14:03:23.344Z",
+      "specialties": []
     },
     {
       "id": "1195",
@@ -783,7 +844,8 @@
       "mainPhone": "+1-418-589-3701",
       "mainPhoneDisplay": "418 589-3701",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:23.354Z"
+      "lastVerifiedAt": "2026-12-09T14:03:23.354Z",
+      "specialties": []
     },
     {
       "id": "1233",
@@ -800,7 +862,10 @@
       "mainPhone": "+1-450-699-2425",
       "mainPhoneDisplay": "450 699-2425",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:23.338Z"
+      "lastVerifiedAt": "2026-12-09T14:03:23.338Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "1124",
@@ -817,7 +882,8 @@
       "mainPhone": "+1-450-829-2321",
       "mainPhoneDisplay": "450 829-2321",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:23.249Z"
+      "lastVerifiedAt": "2026-12-09T14:03:23.249Z",
+      "specialties": []
     },
     {
       "id": "1236",
@@ -834,7 +900,8 @@
       "mainPhone": "+1-450-266-4342",
       "mainPhoneDisplay": "450 266-4342",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:23.358Z"
+      "lastVerifiedAt": "2026-12-09T14:03:23.358Z",
+      "specialties": []
     },
     {
       "id": "217",
@@ -851,7 +918,10 @@
       "mainPhone": "+1-450-466-5000",
       "mainPhoneDisplay": "450 466-5000",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:23.370Z"
+      "lastVerifiedAt": "2026-12-09T14:03:23.370Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "594",
@@ -868,7 +938,8 @@
       "mainPhone": "+1-418-669-2000",
       "mainPhoneDisplay": "418 669-2000",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:23.822Z"
+      "lastVerifiedAt": "2026-12-09T14:03:23.822Z",
+      "specialties": []
     },
     {
       "id": "1208",
@@ -885,7 +956,8 @@
       "mainPhone": "+1-819-732-3341",
       "mainPhoneDisplay": "819 732-3341",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:23.741Z"
+      "lastVerifiedAt": "2026-12-09T14:03:23.741Z",
+      "specialties": []
     },
     {
       "id": "1035",
@@ -902,7 +974,8 @@
       "mainPhone": "+1-418-629-2211",
       "mainPhoneDisplay": "418 629-2211",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:23.670Z"
+      "lastVerifiedAt": "2026-12-09T14:03:23.670Z",
+      "specialties": []
     },
     {
       "id": "1102",
@@ -919,7 +992,8 @@
       "mainPhone": "+1-418-689-2261",
       "mainPhoneDisplay": "418 689-2261",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:23.778Z"
+      "lastVerifiedAt": "2026-12-09T14:03:23.778Z",
+      "specialties": []
     },
     {
       "id": "518",
@@ -936,7 +1010,10 @@
       "mainPhone": "+1-418-541-1000",
       "mainPhoneDisplay": "418 541-1000",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:23.826Z"
+      "lastVerifiedAt": "2026-12-09T14:03:23.826Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "592",
@@ -953,7 +1030,8 @@
       "mainPhone": "+1-418-276-1234",
       "mainPhoneDisplay": "418 276-1234",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:24.017Z"
+      "lastVerifiedAt": "2026-12-09T14:03:24.017Z",
+      "specialties": []
     },
     {
       "id": "98610",
@@ -970,7 +1048,8 @@
       "mainPhone": "+1-418-368-3301",
       "mainPhoneDisplay": "418 368-3301",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:23.723Z"
+      "lastVerifiedAt": "2026-12-09T14:03:23.723Z",
+      "specialties": []
     },
     {
       "id": "736",
@@ -987,7 +1066,10 @@
       "mainPhone": "+1-819-966-6100",
       "mainPhoneDisplay": "819 966-6100",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:23.818Z"
+      "lastVerifiedAt": "2026-12-09T14:03:23.818Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "1135",
@@ -1004,7 +1086,8 @@
       "mainPhone": "+1-450-375-8000",
       "mainPhoneDisplay": "450 375-8000",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:23.861Z"
+      "lastVerifiedAt": "2026-12-09T14:03:23.861Z",
+      "specialties": []
     },
     {
       "id": "737",
@@ -1021,7 +1104,8 @@
       "mainPhone": "+1-819-966-6200",
       "mainPhoneDisplay": "819 966-6200",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:23.812Z"
+      "lastVerifiedAt": "2026-12-09T14:03:23.812Z",
+      "specialties": []
     },
     {
       "id": "1103",
@@ -1038,7 +1122,8 @@
       "mainPhone": "+1-418-986-2121",
       "mainPhoneDisplay": "418 986-2121",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:24.265Z"
+      "lastVerifiedAt": "2026-12-09T14:03:24.265Z",
+      "specialties": []
     },
     {
       "id": "216",
@@ -1055,7 +1140,10 @@
       "mainPhone": "+1-418-525-4444",
       "mainPhoneDisplay": "418 525-4444",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:24.309Z"
+      "lastVerifiedAt": "2026-12-09T14:03:24.309Z",
+      "specialties": [
+        "trauma"
+      ]
     },
     {
       "id": "714",
@@ -1072,7 +1160,8 @@
       "mainPhone": "+1-418-544-3381",
       "mainPhoneDisplay": "418 544-3381",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:24.307Z"
+      "lastVerifiedAt": "2026-12-09T14:03:24.307Z",
+      "specialties": []
     },
     {
       "id": "1194",
@@ -1089,7 +1178,10 @@
       "mainPhone": "+1-450-668-1010",
       "mainPhoneDisplay": "450 668-1010",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:24.344Z"
+      "lastVerifiedAt": "2026-12-09T14:03:24.344Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "1154",
@@ -1106,7 +1198,8 @@
       "mainPhone": "+1-514-934-1934",
       "mainPhoneDisplay": "514 934-1934",
       "phoneSource": "main",
-      "lastVerifiedAt": "2026-12-09T14:03:24.375Z"
+      "lastVerifiedAt": "2026-12-09T14:03:24.375Z",
+      "specialties": []
     },
     {
       "id": "1203",
@@ -1123,7 +1216,8 @@
       "mainPhone": "+1-450-759-8222",
       "mainPhoneDisplay": "450 759-8222",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:24.431Z"
+      "lastVerifiedAt": "2026-12-09T14:03:24.431Z",
+      "specialties": []
     },
     {
       "id": "898",
@@ -1140,7 +1234,10 @@
       "mainPhone": "+1-514-362-8000",
       "mainPhoneDisplay": "514 362-8000",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:24.709Z"
+      "lastVerifiedAt": "2026-12-09T14:03:24.709Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "56388",
@@ -1157,7 +1254,8 @@
       "mainPhone": "+1-819-449-2300",
       "mainPhoneDisplay": "819 449-2300",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:24.428Z"
+      "lastVerifiedAt": "2026-12-09T14:03:24.428Z",
+      "specialties": []
     },
     {
       "id": "65372",
@@ -1174,7 +1272,8 @@
       "mainPhone": "+1-418-562-3135",
       "mainPhoneDisplay": "418 562-3135",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:24.367Z"
+      "lastVerifiedAt": "2026-12-09T14:03:24.367Z",
+      "specialties": []
     },
     {
       "id": "145476",
@@ -1191,7 +1290,8 @@
       "mainPhone": "+1-819-623-1234",
       "mainPhoneDisplay": "819 623-1234",
       "phoneSource": "main",
-      "lastVerifiedAt": "2026-12-09T14:03:24.283Z"
+      "lastVerifiedAt": "2026-12-09T14:03:24.283Z",
+      "specialties": []
     },
     {
       "id": "1214",
@@ -1208,7 +1308,8 @@
       "mainPhone": "+1-418-248-0630",
       "mainPhoneDisplay": "418 248-0630",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:25.110Z"
+      "lastVerifiedAt": "2026-12-09T14:03:25.110Z",
+      "specialties": []
     },
     {
       "id": "751",
@@ -1225,7 +1326,8 @@
       "mainPhone": "+1-418-899-6751",
       "mainPhoneDisplay": "418 899-6751",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:25.075Z"
+      "lastVerifiedAt": "2026-12-09T14:03:25.075Z",
+      "specialties": []
     },
     {
       "id": "1210",
@@ -1242,7 +1344,10 @@
       "mainPhone": "+1-819-764-5131",
       "mainPhoneDisplay": "819 764-5131",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:25.059Z"
+      "lastVerifiedAt": "2026-12-09T14:03:25.059Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "1204",
@@ -1259,7 +1364,10 @@
       "mainPhone": "+1-450-473-6811",
       "mainPhoneDisplay": "450 473-6811",
       "phoneSource": "main",
-      "lastVerifiedAt": "2026-12-09T14:03:25.076Z"
+      "lastVerifiedAt": "2026-12-09T14:03:25.076Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "1215",
@@ -1276,7 +1384,10 @@
       "mainPhone": "+1-418-228-2031",
       "mainPhoneDisplay": "418 228-2031",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:25.125Z"
+      "lastVerifiedAt": "2026-12-09T14:03:25.125Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "1206",
@@ -1293,7 +1404,10 @@
       "mainPhone": "+1-450-432-2777",
       "mainPhoneDisplay": "450 432-2777",
       "phoneSource": "main",
-      "lastVerifiedAt": "2026-12-09T14:03:25.105Z"
+      "lastVerifiedAt": "2026-12-09T14:03:25.105Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "29044",
@@ -1310,7 +1424,8 @@
       "mainPhone": "+1-418-338-7777",
       "mainPhoneDisplay": "418 338-7777",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:25.123Z"
+      "lastVerifiedAt": "2026-12-09T14:03:25.123Z",
+      "specialties": []
     },
     {
       "id": "181900",
@@ -1327,7 +1442,8 @@
       "mainPhone": "+1-819-825-5858",
       "mainPhoneDisplay": "819 825-5858",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:25.089Z"
+      "lastVerifiedAt": "2026-12-09T14:03:25.089Z",
+      "specialties": []
     },
     {
       "id": "502",
@@ -1344,7 +1460,8 @@
       "mainPhone": "+1-514-362-1000",
       "mainPhoneDisplay": "514 362-1000",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:25.081Z"
+      "lastVerifiedAt": "2026-12-09T14:03:25.081Z",
+      "specialties": []
     },
     {
       "id": "288692",
@@ -1361,7 +1478,8 @@
       "mainPhone": "+1-514-761-6131",
       "mainPhoneDisplay": "514 761-6131",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:25.349Z"
+      "lastVerifiedAt": "2026-12-09T14:03:25.349Z",
+      "specialties": []
     },
     {
       "id": "638",
@@ -1378,7 +1496,10 @@
       "mainPhone": "+1-819-536-7500",
       "mainPhoneDisplay": "819 536-7500",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:25.638Z"
+      "lastVerifiedAt": "2026-12-09T14:03:25.638Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "1222",
@@ -1395,7 +1516,10 @@
       "mainPhone": "+1-450-359-5000",
       "mainPhoneDisplay": "450 359-5000",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:25.776Z"
+      "lastVerifiedAt": "2026-12-09T14:03:25.776Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "174",
@@ -1412,7 +1536,11 @@
       "mainPhone": "+1-514-338-2222",
       "mainPhoneDisplay": "514 338-2222",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:25.794Z"
+      "lastVerifiedAt": "2026-12-09T14:03:25.794Z",
+      "specialties": [
+        "trauma",
+        "mat"
+      ]
     },
     {
       "id": "457",
@@ -1429,7 +1557,8 @@
       "mainPhone": "+1-418-525-4444",
       "mainPhoneDisplay": "418 525-4444",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:25.705Z"
+      "lastVerifiedAt": "2026-12-09T14:03:25.705Z",
+      "specialties": []
     },
     {
       "id": "1231",
@@ -1446,7 +1575,10 @@
       "mainPhone": "+1-450-371-9920",
       "mainPhoneDisplay": "450 371-9920",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:25.760Z"
+      "lastVerifiedAt": "2026-12-09T14:03:25.760Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "1582",
@@ -1463,7 +1595,8 @@
       "mainPhone": "+1-514-338-3227",
       "mainPhoneDisplay": "514 338-3227",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:25.651Z"
+      "lastVerifiedAt": "2026-12-09T14:03:25.651Z",
+      "specialties": []
     },
     {
       "id": "1143",
@@ -1480,7 +1613,10 @@
       "mainPhone": "+1-418-275-0110",
       "mainPhoneDisplay": "418 275-0110",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:25.736Z"
+      "lastVerifiedAt": "2026-12-09T14:03:25.736Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "906",
@@ -1497,7 +1633,8 @@
       "mainPhone": "+1-418-695-7700",
       "mainPhoneDisplay": "418 695-7700",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:25.745Z"
+      "lastVerifiedAt": "2026-12-09T14:03:25.745Z",
+      "specialties": []
     },
     {
       "id": "1201",
@@ -1514,7 +1651,8 @@
       "mainPhone": "+1-819-986-3341",
       "mainPhoneDisplay": "819 986-3341",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:25.757Z"
+      "lastVerifiedAt": "2026-12-09T14:03:25.757Z",
+      "specialties": []
     },
     {
       "id": "598",
@@ -1531,7 +1669,8 @@
       "mainPhone": "+1-819-647-2211",
       "mainPhoneDisplay": "819 647-2211",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:25.789Z"
+      "lastVerifiedAt": "2026-12-09T14:03:25.789Z",
+      "specialties": []
     },
     {
       "id": "1198",
@@ -1548,7 +1687,8 @@
       "mainPhone": "+1-819-459-1112",
       "mainPhoneDisplay": "819 459-1112",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:26.215Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.215Z",
+      "specialties": []
     },
     {
       "id": "1188",
@@ -1565,7 +1705,8 @@
       "mainPhone": "+1-418-665-1700",
       "mainPhoneDisplay": "418 665-1700",
       "phoneSource": "main",
-      "lastVerifiedAt": "2026-12-09T14:03:26.091Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.091Z",
+      "specialties": []
     },
     {
       "id": "157718",
@@ -1582,7 +1723,8 @@
       "mainPhone": "+1-418-763-2261",
       "mainPhoneDisplay": "418 763-2261",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:26.176Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.176Z",
+      "specialties": []
     },
     {
       "id": "297169",
@@ -1599,7 +1741,8 @@
       "mainPhone": "+1-418-962-9761",
       "mainPhoneDisplay": "418 962-9761",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:26.281Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.281Z",
+      "specialties": []
     },
     {
       "id": "1115",
@@ -1616,7 +1759,8 @@
       "mainPhone": "+1-418-759-3443",
       "mainPhoneDisplay": "418 759-3443",
       "phoneSource": "main",
-      "lastVerifiedAt": "2026-12-09T14:03:26.171Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.171Z",
+      "specialties": []
     },
     {
       "id": "1171",
@@ -1633,7 +1777,8 @@
       "mainPhone": "+1-514-384-2000",
       "mainPhoneDisplay": "514 384-2000",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:26.149Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.149Z",
+      "specialties": []
     },
     {
       "id": "326",
@@ -1650,7 +1795,10 @@
       "mainPhone": "+1-514-934-1934",
       "mainPhoneDisplay": "514 934-1934",
       "phoneSource": "main",
-      "lastVerifiedAt": "2026-12-09T14:03:26.035Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.035Z",
+      "specialties": [
+        "trauma"
+      ]
     },
     {
       "id": "1150",
@@ -1667,7 +1815,10 @@
       "mainPhone": "+1-514-630-2225",
       "mainPhoneDisplay": "514 630-2225",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:26.082Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.082Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "1237",
@@ -1684,7 +1835,10 @@
       "mainPhone": "+1-450-771-3333",
       "mainPhoneDisplay": "450 771-3333",
       "phoneSource": "main",
-      "lastVerifiedAt": "2026-12-09T14:03:26.278Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.278Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "1172",
@@ -1701,7 +1855,8 @@
       "mainPhone": "+1-514-495-6767",
       "mainPhoneDisplay": "514 495-6767",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:26.270Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.270Z",
+      "specialties": []
     },
     {
       "id": "341",
@@ -1718,7 +1873,10 @@
       "mainPhone": "+1-514-252-3400",
       "mainPhoneDisplay": "514 252-3400",
       "phoneSource": "main",
-      "lastVerifiedAt": "2026-12-09T14:03:26.642Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.642Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "869391",
@@ -1735,7 +1893,8 @@
       "mainPhone": "+1-514-413-8777",
       "mainPhoneDisplay": "514 413-8777",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:26.594Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.594Z",
+      "specialties": []
     },
     {
       "id": "704",
@@ -1752,7 +1911,8 @@
       "mainPhone": "+1-418-856-7000",
       "mainPhoneDisplay": "418 856-7000",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:26.602Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.602Z",
+      "specialties": []
     },
     {
       "id": "754149",
@@ -1769,7 +1929,10 @@
       "mainPhone": "+1-450-468-8111",
       "mainPhoneDisplay": "450 468-8111",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:26.665Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.665Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "1130",
@@ -1786,7 +1949,10 @@
       "mainPhone": "+1-450-654-7525",
       "mainPhoneDisplay": "450 654-7525",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:26.640Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.640Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "833",
@@ -1803,7 +1969,10 @@
       "mainPhone": "+1-514-934-1934",
       "mainPhoneDisplay": "514 934-1934",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:26.453Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.453Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "1113",
@@ -1820,7 +1989,10 @@
       "mainPhone": "+1-418-724-3000",
       "mainPhoneDisplay": "418 724-3000",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:26.652Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.652Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "463",
@@ -1837,7 +2009,8 @@
       "mainPhone": "+1-418-525-4444",
       "mainPhoneDisplay": "418 525-4444",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:26.592Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.592Z",
+      "specialties": []
     },
     {
       "id": "1197",
@@ -1854,7 +2027,10 @@
       "mainPhone": "+1-819-478-6464",
       "mainPhoneDisplay": "819 478-6464",
       "phoneSource": "main",
-      "lastVerifiedAt": "2026-12-09T14:03:26.681Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.681Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "313",
@@ -1871,7 +2047,8 @@
       "mainPhone": "+1-514-252-6000",
       "mainPhoneDisplay": "514 252-6000",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:26.607Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.607Z",
+      "specialties": []
     },
     {
       "id": "1127",
@@ -1888,7 +2065,10 @@
       "mainPhone": "+1-819-357-2030",
       "mainPhoneDisplay": "819 357-2030",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:27.122Z"
+      "lastVerifiedAt": "2026-12-09T14:03:27.122Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "364992",
@@ -1905,7 +2085,10 @@
       "mainPhone": "+1-418-835-7121",
       "mainPhoneDisplay": "418 835-7121",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:27.012Z"
+      "lastVerifiedAt": "2026-12-09T14:03:27.012Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "1228",
@@ -1922,7 +2105,10 @@
       "mainPhone": "+1-450-746-6000",
       "mainPhoneDisplay": "450 746-6000",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:27.087Z"
+      "lastVerifiedAt": "2026-12-09T14:03:27.087Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "289381",
@@ -1939,7 +2125,8 @@
       "mainPhone": "+1-514-376-3330",
       "mainPhoneDisplay": "514 376-3330",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:26.924Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.924Z",
+      "specialties": []
     },
     {
       "id": "167928",
@@ -1956,7 +2143,8 @@
       "mainPhone": "+1-418-656-8711",
       "mainPhoneDisplay": "418 656-8711",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:26.912Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.912Z",
+      "specialties": []
     },
     {
       "id": "296",
@@ -1973,7 +2161,8 @@
       "mainPhone": "+1-514-251-4000",
       "mainPhoneDisplay": "514 251-4000",
       "phoneSource": "main",
-      "lastVerifiedAt": "2026-12-09T14:03:27.050Z"
+      "lastVerifiedAt": "2026-12-09T14:03:27.050Z",
+      "specialties": []
     },
     {
       "id": "831",
@@ -1990,7 +2179,11 @@
       "mainPhone": "+1-514-412-4400",
       "mainPhoneDisplay": "514 412-4400",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:26.850Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.850Z",
+      "specialties": [
+        "ped",
+        "trauma"
+      ]
     },
     {
       "id": "461",
@@ -2007,7 +2200,8 @@
       "mainPhone": "+1-418-525-4444",
       "mainPhoneDisplay": "418 525-4444",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:26.901Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.901Z",
+      "specialties": []
     },
     {
       "id": "192",
@@ -2024,7 +2218,10 @@
       "mainPhone": "+1-514-340-8222",
       "mainPhoneDisplay": "514 340-8222",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:26.916Z"
+      "lastVerifiedAt": "2026-12-09T14:03:26.916Z",
+      "specialties": [
+        "mat"
+      ]
     },
     {
       "id": "648",
@@ -2041,7 +2238,10 @@
       "mainPhone": "+1-819-697-3333",
       "mainPhoneDisplay": "819 697-3333",
       "phoneSource": "er",
-      "lastVerifiedAt": "2026-12-09T14:03:27.110Z"
+      "lastVerifiedAt": "2026-12-09T14:03:27.110Z",
+      "specialties": [
+        "mat"
+      ]
     }
   ]
 }

@@ -60,7 +60,10 @@ export function PwaInstall({ lang }: { lang: Language }) {
     if (process.env.NODE_ENV !== "production") return;
     if (!("serviceWorker" in navigator)) return;
     const register = () => {
-      navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
+      navigator.serviceWorker
+        .register("/sw.js", { scope: "/", updateViaCache: "none" })
+        .then((registration) => registration.update())
+        .catch(() => {});
     };
     if (document.readyState === "complete") register();
     else window.addEventListener("load", register, { once: true });
@@ -131,7 +134,7 @@ export function PwaInstall({ lang }: { lang: Language }) {
       aria-live="polite"
       aria-label={title}
       className="fixed inset-x-3 z-50 mx-auto max-w-md rounded-3xl border-2 border-[#FFD60A] bg-[#0B1220] p-5 text-white shadow-[0_18px_50px_rgba(0,0,0,0.55)] ring-1 ring-black/30 dark:border-[#0B1220] dark:bg-[#FFD60A] dark:text-[#0B1220] dark:shadow-[0_18px_50px_rgba(0,0,0,0.7)] dark:ring-white/40"
-      style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)" }}
+      style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 76px)" }}
     >
       <div className="flex items-start gap-3.5">
         {/* eslint-disable-next-line @next/next/no-img-element */}

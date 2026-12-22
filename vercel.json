@@ -3,6 +3,10 @@
     {
       "path": "/api/hospitals/verify",
       "schedule": "0 6 1 1,7 *"
+    },
+    {
+      "path": "/api/snapshots?record=1",
+      "schedule": "0 6 * * *"
     }
   ]
 }
