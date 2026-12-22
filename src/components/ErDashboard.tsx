@@ -495,8 +495,8 @@ export function ErDashboard() {
       className="flex min-h-[50px] w-full items-center gap-2.5 rounded-2xl border border-[#FACC15] bg-[#FEF3C7] px-3.5 text-left opacity-85 dark:bg-[rgba(250,204,21,0.22)]"
     >
       <span className="flex-1 text-sm font-bold text-[var(--text-strong)]">{label}</span>
-      <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-[#FACC15] bg-[#FEF3C7] text-[#B45309] dark:text-[#FDE047]">
-        <Icon name="lock" size={13} strokeWidth={2.4} />
+      <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-[#FACC15] bg-[#FEF3C7] text-[#1e293b]">
+        <Icon name="lock" size={13} color="#1e293b" strokeWidth={2.4} />
       </span>
     </button>
   );
@@ -899,12 +899,12 @@ export function ErDashboard() {
                 <div className="text-xs opacity-90">{t.hPoisond}</div>
                 <div className="mt-auto text-[13px] font-bold">{t.call} · 1 800 463-5060</div>
               </a>
-              <a href="https://www.quebec.ca/sante/trouver-une-ressource/rendez-vous-sante-quebec" target="_blank" rel="noopener noreferrer" className="flex min-h-[124px] flex-col gap-1 rounded-2xl bg-[#0A4E70] p-3 text-white">
+              <a href="https://www.rvsq.gouv.qc.ca/accueil/index.html" target="_blank" rel="noopener noreferrer" className="flex min-h-[124px] flex-col gap-1 rounded-2xl bg-[#0A4E70] p-3 text-white">
                 <Icon name="cross" size={22} /><div className="text-[15px] font-extrabold">{t.hGap}</div>
                 <div className="text-xs opacity-90">{t.hGapd}</div>
-                <div className="mt-auto text-[13px] font-bold">{t.open} · Québec.ca</div>
+                <div className="mt-auto text-[13px] font-bold">{t.open} · RVSQ</div>
               </a>
-              <button type="button" onClick={() => setShow911Modal(true)} className="flex min-h-[124px] flex-col gap-1 rounded-2xl bg-[#B83B3B] p-3 text-left text-white">
+              <button type="button" onClick={() => setShow911Modal(true)} className="flex min-h-[124px] flex-col gap-1 rounded-2xl bg-[#B83B3B] p-3 text-left text-white dark:bg-[#9E3838]">
                 <Icon name="phone" size={22} /><div className="text-[15px] font-extrabold">{t.h911}</div>
                 <div className="text-xs opacity-90">{t.h911d}</div>
                 <div className="mt-auto text-[13px] font-bold">{t.call} · 911</div>
@@ -1059,7 +1059,7 @@ export function ErDashboard() {
               ].map(([label, free]) => (
                 <div key={String(label)} className={`grid grid-cols-[1fr_64px_64px] items-center border-t border-[var(--border-subtle)] px-3 py-2.5 ${free ? "bg-[var(--bg-surface)]" : "bg-[#FEF9C3] dark:bg-[rgba(250,204,21,0.14)]"}`}>
                   <span className={`text-sm ${free ? "text-[var(--text-strong)]" : "text-[#713F12] dark:text-[#FEF9C3]"}`}>{label}</span>
-                  <span className="flex justify-center font-extrabold text-[#10B981]">{free ? <Icon name="check" size={16} /> : "—"}</span>
+                  <span className={`flex justify-center font-extrabold ${free ? "text-[#10B981]" : "text-[#B83B3B] dark:text-[#9E3838]"}`}>{free ? <Icon name="check" size={16} /> : "—"}</span>
                   <span className="flex justify-center text-[#10B981]"><Icon name="check" size={16} /></span>
                 </div>
               ))}
